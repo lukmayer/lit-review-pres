@@ -1,0 +1,1300 @@
+---
+title: "How do we build and update models of other people?"
+author: 
+  - name: Lukas William Mayer
+date: 2025-11-20
+
+bibliography: refs.bib
+bibliographystyle: apa
+citation-location: margin
+
+format: 
+  revealjs:
+    css: custom.css
+    navigation-mode: linear 
+    incremental: true
+    theme: theme/brite_dark.scss
+    logo: theme/logo.png
+    #footer: "Footer text"
+    
+    background-size: scale
+    background-transition: slide
+    slide-number: true
+    show-slide-number: all
+    embed-resources: false
+    standalone: true
+    transition: slide
+    auto-animate: true
+
+    verticator:
+      themetag: 'h1'
+      color: ''
+      inversecolor: ''
+      skipuncounted: false
+      clickable: true
+      position: 'auto'
+      offset: '3vmin'
+      autogenerate: true
+      tooltip: false
+      scale: 1
+
+    excalidraw:
+      button: false
+      shortcut: "#"
+      theme: "dark"
+
+
+revealjs-plugins:
+  - verticator
+  - leader-line
+  - excalidraw
+---
+
+
+
+# Introduction
+<style>
+  .reveal .slide .csl-entry {
+  display: none;          /* suppress the reference text */
+  }
+  .reveal .slide aside,
+  .reveal .slide div.aside {
+      color: rgb(180, 180, 180);
+  }
+  .reveal .footer {
+    color: rgb(180, 180, 180);
+}
+
+</style>
+
+## Classroom scenario {auto-animate="true"}
+
+![](student.png){fig-align="center"}
+
+
+## Classroom scenario {auto-animate="true"}
+
+::: {.r-stack}
+![](paper.jpg){width="700" height="550" fig-align="center"}
+
+::: {.fragment .fade-in}
+::: {style="font-size: 2em; color: black;"}
+$\frac{1}{2} + \frac{1}{3} = ?$
+:::
+:::
+
+:::
+
+## Classroom scenario {auto-animate="true"}
+
+::: {.r-stack}
+![](paper.jpg){width="700" height="550" fig-align="center"}
+
+::: {style="font-size: 2em; color: black;"}
+$\frac{1}{2} + \frac{1}{3} = \frac{2}{5}$
+:::
+
+::: {.fragment}
+
+::: {style="font-size: 8em; color: red;"}
+X
+:::
+:::
+:::
+
+## Classroom scenario {auto-animate=true auto-animate-easing="ease-in-out"}
+
+\
+
+::: {style="text-align: center;"}
+<svg data-id="circle" viewBox="0 0 200 200" width="400" height="400" style="margin: auto;">
+  <circle cx="100" cy="100" r="100" fill="#2780e3"/>
+</svg>
+:::
+
+
+## Classroom scenario {auto-animate=true auto-animate-easing="ease-in-out"}
+
+\
+
+::: {style="text-align: center;"}
+<svg data-id="circle" viewBox="0 0 200 200" width="400" height="400" style="margin: auto;">
+  <path d="M 100,100 L 100,0 A 100,100 0 0,1 186.6,50 Z" fill="#2780e3"/>
+  <path d="M 100,100 L 186.6,50 A 100,100 0 0,1 186.6,150 Z" fill="#3fb618"/>
+  <path d="M 100,100 L 186.6,150 A 100,100 0 0,1 100,200 Z" fill="#e83e8c"/>
+  <path d="M 100,100 L 100,200 A 100,100 0 0,1 13.4,150 Z" fill="#ff7f0e"/>
+  <path d="M 100,100 L 13.4,150 A 100,100 0 0,1 13.4,50 Z" fill="#9467bd"/>
+  <path d="M 100,100 L 13.4,50 A 100,100 0 0,1 100,0 Z" fill="#8c564b"/>
+</svg>
+:::
+
+## Classroom scenario {auto-animate=true auto-animate-easing="ease-in-out"}
+
+\
+
+::: {style="text-align: center;"}
+<svg data-id="circle" viewBox="0 0 200 200" width="400" height="400" style="margin: auto;">
+  <path data-id="sec1" d="M 100,100 L 100,0 A 100,100 0 0,1 186.6,50 Z" fill="#2780e3"/>
+  <path data-id="sec2" d="M 100,100 L 186.6,50 A 100,100 0 0,1 186.6,150 Z" fill="#2780e3"/>
+  <path data-id="sec3" d="M 100,100 L 186.6,150 A 100,100 0 0,1 100,200 Z" fill="#e83e8c"/>
+  <path data-id="sec4" d="M 100,100 L 100,200 A 100,100 0 0,1 13.4,150 Z" fill="#ff7f0e"/>
+  <path data-id="sec5" d="M 100,100 L 13.4,150 A 100,100 0 0,1 13.4,50 Z" fill="#9467bd"/>
+  <path data-id="sec6" d="M 100,100 L 13.4,50 A 100,100 0 0,1 100,0 Z" fill="#8c564b"/>
+</svg>
+:::
+
+## Classroom scenario {auto-animate=true auto-animate-easing="ease-in-out"}
+
+\
+
+::: {style="text-align: center;"}
+<svg data-id="circle" viewBox="0 0 200 200" width="400" height="400" style="margin: auto;">
+  <path data-id="sec1" d="M 100,100 L 100,0 A 100,100 0 0,1 186.6,50 Z" fill="#2780e3"/>
+  <path data-id="sec2" d="M 100,100 L 186.6,50 A 100,100 0 0,1 186.6,150 Z" fill="#2780e3"/>
+  <path data-id="sec3" d="M 100,100 L 186.6,150 A 100,100 0 0,1 100,200 Z" fill="#3fb618"/>
+  <path data-id="sec4" d="M 100,100 L 100,200 A 100,100 0 0,1 13.4,150 Z" fill="#3fb618"/>
+  <path data-id="sec5" d="M 100,100 L 13.4,150 A 100,100 0 0,1 13.4,50 Z" fill="#3fb618"/>
+  <path data-id="sec6" d="M 100,100 L 13.4,50 A 100,100 0 0,1 100,0 Z" fill="#8c564b"/>
+</svg>
+:::
+
+## Classroom scenario {auto-animate=true}
+
+- Find the common denominator of all input fractions
+- Convert each input to the shared denomination
+- Add the numerators together
+
+## Classroom scenario {auto-animate="true"}
+
+::: {.r-stack}
+![](paper.jpg){width="700" height="550" fig-align="center"}
+
+::: {.fragment .fade-in}
+::: {style="font-size: 2em; color: black;"}
+$\frac{1}{4} + \frac{2}{3} = ?$
+:::
+:::
+
+:::
+
+## Classroom scenario {auto-animate="true"}
+
+::: {.r-stack}
+![](paper.jpg){width="700" height="550" fig-align="center"}
+
+::: {style="font-size: 2em; color: black;"}
+$\frac{1}{4} + \frac{2}{3} = \frac{11}{12}$
+:::
+
+::: {.fragment}
+
+::: {style="font-size: 8em; color: green;"}
+✓
+:::
+:::
+:::
+
+## The intractibility of the everyday {auto-animate="true"}
+
+Infinite set of possible:
+
+- rules 
+- teaching strategies
+- examples
+- etc.
+
+
+
+## The intractibility of the everyday {auto-animate="true"}
+
+How to:
+
+- decode the learning intent of examples?
+- assess & communicate own understanding?
+- ask for clarifications?
+
+## Inference value
+
+- few examples 
+- little feedback
+- abstract concept
+- infinite generalizability
+
+## Compositionality is key
+
+::: {.fragment}
+`add_fractions(xs::Rational{Int}...) = sum(xs)`
+:::
+
+- adding fractions is not a hard problem
+- composing a causal program for it from few examples (if any) is a hard problem [@bramleyLocalSearchEvolution2023]
+
+# Purpose, Scope, Outline
+
+## Purpose
+
+- How do we draw rich inferences from other people's behavior?
+- What are the components that give rise to this ability?
+- How holistic is our understanding of these mechanisms?
+- What are the implications for machine cognition?
+
+## Synopsis
+
+- People build sophisticated causal models to reason about people
+- There are still many open questions
+- Modelling people's reasoning processes could prove invaluable for AI
+
+## Key components
+
+- Bayesian Inference
+- Active learning
+- Hierarchical representations
+- Program induction
+- Resource-rationality
+
+
+## Outline I {auto-animate=true}
+
+- Theory of Mind (ToM) as a causal model
+- Active learning of (hierarchical) causal models
+- Program induction for knowledge construction
+
+## Outline II {auto-animate=true}
+
+- Recursivity for social inference
+- Tractability via resource-rationality
+- Causal models for Human-AI collaboration
+
+# ToM as a causal model
+
+## Theory of Mind (ToM) {auto-animate=true}
+
+- Cognitive ability to infer unobservable mental states from behavior [@bakerRationalQuantitativeAttribution2017a; @hoCommunicationActionPlanning2021]
+- Enables rich inferences from sparse, ambiguous data
+
+
+<!-- ## Theory of Mind (ToM) {auto-animate=true} -->
+
+<!-- - Emerges in early childhood [@grossewiesmannTwoSystemsThinking2020; @sodianHowDoesChildrens2020] -->
+<!-- - Model for human-like social reasoning [@bakerActionUnderstandingInverse2009a; @rabinowitzMachineTheoryMind2018] -->
+
+## ToM as a causal framework
+
+- Observers reason about **causes** of behavior, not just surface patterns
+- Focus on *why* an agent acts → theories about abstract intentions
+- Contrasts with input-output mappings: enables flexible reasoning in novel settings [@hoPlanningTheoryMind2022]
+
+## Inverse Reinforcement Learning (IRL) {auto-animate=true}
+
+- Framework for goal inference via "inverse planning" [@bakerActionUnderstandingInverse2009a]
+- Assumption: agents act rationally to maximize utility
+- Observer infers likely goals from observed actions 
+
+
+## Inverse Reinforcement Learning (IRL) {auto-animate=true}
+
+- Captures sub-goals and goal changes
+- **BUT**: assumes perfect knowledge
+
+## Bayesian Theory of Mind (BToM)
+
+- Extends inverse planning by modeling **belief states** [@bakerRationalQuantitativeAttribution2017a]
+- Agent modeled as a **POMDP** (Partially-Observable Markov Decision Process)
+- Observer performs Bayesian inference over distribution of POMDPs
+
+<!-- ## The POMDP in BToM {auto-animate=true} -->
+
+<!-- - Observed agent is <span style="color:rgb(0,217,71.9)">utility-maximizing</span> but uncertain about <span style="color:rgb(0,217,71.9)">world state</span> -->
+<!-- - Forms efficient <span style="color:rgb(0,217,71.9)">plans</span> based on current <span style="color:rgb(0,217,71.9)">knowledge</span> -->
+<!-- - <span style="color:rgb(0,217,71.9)">Beliefs</span> = probability distributions over <span style="color:rgb(0,217,71.9)">states</span> -->
+
+
+<!-- ## The POMDP in BToM {auto-animate=true} -->
+
+<!-- - <span style="color:rgb(0,217,71.9)">Goals</span> = <span style="color:rgb(0,217,71.9)">utility function</span> mapping <span style="color:rgb(0,217,71.9)">rewards</span> to <span style="color:rgb(0,217,71.9)">outcomes</span> -->
+<!-- - <span style="color:rgb(0,217,71.9)">Actions</span> involve <span style="color:rgb(0,217,71.9)">cost</span> → trade-off between <span style="color:rgb(0,217,71.9)">reward</span> and <span style="color:rgb(0,217,71.9)">effort</span> -->
+
+<!-- ## BToM: Inference process {auto-animate=true} -->
+
+<!-- - Observer performs <span style="color:rgb(0,217,71.9)">Bayesian inference</span> over possible <span style="color:rgb(0,217,71.9)">POMDPs</span> -->
+<!-- - Infers likely <span style="color:rgb(0,217,71.9)">goals</span> from observed <span style="color:rgb(0,217,71.9)">actions</span> and assumed <span style="color:rgb(0,217,71.9)">beliefs</span> -->
+<!-- - Original model: <span style="color:rgb(0,217,71.9)">goals fixed</span>, <span style="color:rgb(0,217,71.9)">beliefs updated</span> [@bakerRationalQuantitativeAttribution2017a] -->
+
+
+<!-- ## BToM: Inference process {auto-animate=true} -->
+
+<!-- - Extensions for sub-goals and goal changes [@diaconescuInferringIntentionsOthers2014; @nakahashiModelingHumanUnderstanding2016] -->
+<!-- - Output: <span style="color:rgb(0,217,71.9)">posterior distribution</span> over possible <span style="color:rgb(0,217,71.9)">agent strategies</span> -->
+
+## Empirical support for BToM [@bakerRationalQuantitativeAttribution2017a] {auto-animate=true}
+### Experiment 1: Food truck preference
+- Hungry student chooses among 3 food trucks with uncertain locations
+- Two parking spots: near and far
+- Participants observe agent trajectory 
+
+
+## Experiment 1: Food truck preference {auto-animate=true}
+
+![](baker_e1.png){width="700" height="450" fig-align="center"}
+
+## Empirical support for BToM [@bakerRationalQuantitativeAttribution2017a] {auto-animate=true}
+### Experiment 1: Food truck preference {auto-animate=true}
+- Rate desirability of trucks and agent’s expectations
+- BToM outperforms alternatives in predicting both **desirability** and **belief** judgments
+
+
+## Empirical support for BToM [@bakerRationalQuantitativeAttribution2017a] {auto-animate=true}
+### Experiment 2: World state inference
+- Participants know agent’s preferences
+- Observe agent navigate partial/complete paths to best truck
+
+
+## Experiment 2: World state inference {auto-animate=true}
+
+![](baker_e2.png){width="700" height="450" fig-align="center"}
+
+## Empirical support for BToM [@bakerRationalQuantitativeAttribution2017a] {auto-animate=true}
+### Experiment 2: World state inference
+- Judge likelihood of world layouts
+- BToM matches human judgments 
+
+
+## Chapter conclusions
+
+- BToM explains how people infer goals under uncertainty
+- Combines rational action assumption with belief modeling
+- Supported by behavioral data across multiple tasks
+- Provides a computational foundation for social cognition
+
+
+# Actively learning to learn causal models
+
+## Limitations of passive observation {auto-animate=true}
+
+- ToM enables inference from behavior, but observation alone is insufficient [@gureckisSelfDirectedLearningCognitive2012]
+<!-- - Ambiguous correlations: cannot distinguish $A \rightarrow B$, $B \rightarrow A$, or $C \rightarrow A,B$ -->
+
+<!-- ## Limitations of passive observation {auto-animate=true} -->
+
+- "Correlation ≠ causation": structural uncertainty limits model identification
+- Need **interventions** to disambiguate causal direction [@steyversInferringCausalNetworks2003a]
+
+## Causal models & interventions {auto-animate=true}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- Causal model: directed graph (Bayesian network), e.g., $A \rightarrow C$
+- Nodes = events, edges = causal relationships
+:::
+
+::: {.column width="50%"}
+![](bayesnet.png){width="700" height="450" fig-align="center"}
+:::
+
+::::
+
+## Causal models & interventions {auto-animate=true}
+
+- **Intervention**: fix a node’s value (e.g., set $A = 1$) and observe effects
+- Breaks symmetry: reveals directionality in causal relationships [@jiangActivelyLearningLearn2024]
+
+## Active learning {auto-animate=true}
+
+- Use interventions as experiments to efficiently reduce uncertainty [@gongActiveCausalStructure2023]
+- Not all actions are equally informative
+- Goal: optimize learning by selecting informative interventions [@bramleyConservativeForgetfulScholars2015]
+
+## Human intervention strategies {auto-animate=true}
+
+- People adapt selection strategy to context [@coenenStrategiesInterveneCausal2015]
+- Focus on recent outcomes, limited lookahead [@bramleyConservativeForgetfulScholars2015]
+- Struggle with complex structures (e.g., common-cause vs. chain) [@bramleyFormalizingNeurathShip2017]
+
+<!-- ## Active vs. passive learning {auto-animate=true} -->
+
+<!-- - **Yoked designs**: active learners vs. passive observers receiving same data [@gureckisSelfDirectedLearningCognitive2012] -->
+<!-- - Active learners gain deeper understanding despite identical input -->
+
+<!-- ## Active vs. passive learning {auto-animate=true} -->
+
+<!-- - Forming & testing hypotheses leads to richer mental models -->
+<!-- - Direct engagement supports better causal inference -->
+
+<!-- ## Social extension {auto-animate=true} -->
+
+<!-- - In social contexts: interventions = questions, probes, feedback -->
+<!-- - Example: casually asking about a friend’s golf kit preferences for gift planning -->
+
+<!-- ## Social extension {auto-animate=true} -->
+
+<!-- - Goal: reduce uncertainty about hidden preferences/knowledge -->
+<!-- - Efficient questioning reveals more than passive observation [@hoPlanningTheoryMind2022] -->
+
+<!-- TODO: transition unclear -->
+## The need for generalization {auto-animate=true}
+
+- Another class scenario, now teaching gym (same student)
+- Learning in one context (math class) should inform another (gym class)
+- But: not all knowledge transfers (fractions → ping pong?)
+
+## The need for generalization {auto-animate=true}
+
+- Key question: what aspects of a person’s model are **transferable**?
+- Personality, learning attitude, physical traits → likely generalizable
+- Specific knowledge (e.g., fractions) → context-bound
+
+## Learning to learn {auto-animate=true}
+
+- Also known as: meta-learning, transfer learning, lifelong learning [@kempLearningLearnCausal2010]
+- Goal: extract reusable patterns across tasks and domains
+
+## Hierarchical Bayesian models [@kempLearningLearnCausal2010] {auto-animate=true}
+
+Three-level structure:
+
+- **Top**: causal schemata (abstract knowledge)
+- **Middle**: situation-specific causal models
+- **Bottom**: observable data
+
+<!-- ## Hierarchical Bayesian models {auto-animate=true} -->
+
+<!-- - High-level schemata guide interpretation of new situations -->
+<!-- - Lower-level data update both local models and abstract schemata -->
+<!-- - Enables rapid adaptation and zero-shot generalization -->
+
+## Experimental support: blicket detector {auto-animate=true}
+::: {.fragment}
+![](blicket.png){width="800" height="200" fig-align="center"}
+:::
+
+- Blocks placed in a box → may activate it probabilistically
+- Participants infer causal properties from activation patterns
+
+## Experiment 1 & 2: belief updating [@kempLearningLearnCausal2010] {auto-animate=true}
+
+- Observe blocks with varying activation probabilities
+- Rate likelihood of future activations
+- Introduce new blocks: observe rare event
+
+## Experiment 1 & 2: belief updating {auto-animate=true}
+
+- People rapidly update beliefs based on new evidence
+- Model captures shift in posterior after surprising observations
+
+## Experiment 3: zero-shot generalization {auto-animate=true}
+
+![](blicket2.png){width="800" height="200" fig-align="center"}
+
+- Blocks categorized by appearance
+- Only one category frequently activates machine
+- New blocks are category members
+
+## Experiment 3: zero-shot generalization {auto-animate=true}
+
+- People assign high activation likelihood to new blocks from “strong” category
+- Demonstrates abstraction: generalization without direct data
+
+<!-- ## Experiment 4: latent structure inference {auto-animate=true} -->
+
+<!-- - Two-block combinations tested -->
+<!-- - Hidden categories govern interactions (e.g., inhibition) -->
+<!-- - Participants infer latent rules from sparse data -->
+
+<!-- ## Experiment 4: latent structure inference {auto-animate=true} -->
+
+<!-- - After one trial with new block, people revise predictions accurately -->
+<!-- - Model and data align: humans infer and generalize latent structure -->
+
+<!-- ## Overhypotheses across tasks [@jiangActivelyLearningLearn2024] {auto-animate=true} -->
+
+<!-- - People trade off short-term vs. long-term learning -->
+<!-- - Choose interventions that reveal **overhypotheses** — abstract rules across tasks -->
+
+<!-- ## Overhypotheses across tasks {auto-animate=true} -->
+
+<!-- - Successive tasks share functional forms (e.g., additive vs. multiplicative) -->
+<!-- - Transfer improves performance in harder, combinatorial tasks -->
+
+<!-- ## Overhypotheses across tasks {auto-animate=true} -->
+
+<!-- - Full model (with overhypotheses + task transfer) best predicts human behavior -->
+<!-- - Ablated versions fail to capture intervention choices -->
+
+## Chapter conclusions {auto-animate=true}
+
+- Active learning via interventions enables efficient causal discovery
+- Hierarchical models support generalization across objects and tasks
+- Humans prioritize abstract, reusable knowledge
+
+# Programming the mind
+
+## Beyond statistical associations {auto-animate=true}
+
+- Active learning builds causal models from interventions
+- But understanding the *how* and *why* requires deeper mechanism-level knowledge [@piantadosiComputationalOriginRepresentation2021]
+
+## The mind as a collection of programs {auto-animate=true}
+
+- Cognition as program execution: transformations of knowledge via logical operations [@ruleLearningListConcepts2018; @piantadosiLogicalPrimitivesThought2016]
+- Each "program" = a reusable, structured process
+
+## Program induction {auto-animate=true}
+
+- Goal: infer the algorithmic structure underlying behavior [@bramleyLocalSearchEvolution2023; @ruleChildHacker2020]
+- Not just "what causes what" → "how does input become output?"
+
+<!-- ## Program vs. statistical learning {auto-animate=true} -->
+
+<!-- - Statistical learning: learns input-output associations from data -->
+<!-- - Program induction: infers generative mechanism — a **model of the process** -->
+
+## Key advantage: compositionality {auto-animate=true}
+
+- Programs can be recombined to solve novel problems [@lakeBuildingMachinesThat2017a]
+- Enables zero-shot generalization despite no direct experience
+
+## Real-world example: bike brake repair {auto-animate=true}
+
+- Verbal instructions → mental program construction
+- Combine known subroutines: tool use, mechanical understanding
+
+<!-- ## Real-world example: bike brake repair {auto-animate=true} -->
+
+<!-- - Specific prior experience swapping brake pads not strictly needed -->
+<!-- - Compose existing programs into new solution [@luettgauDecomposingDynamicalSubprocesses2024] -->
+
+## Few-shot learning in humans {auto-animate=true}
+
+- People solve new problems with minimal examples
+- Contrasts with standard ML: relies on large training sets for model-free mapping [@lakeHumanlevelConceptLearning2015]
+
+<!-- ## Language of Thought (LoT) {auto-animate=true} -->
+
+<!-- - Cognitive architecture based on: -->
+<!--   - **Primitives**: elementary operations or features -->
+<!--   - **Relations**: combinatorial rules (e.g., sequence, parallel) -->
+<!--   - **Grammar**: probabilistic constraints on valid combinations [@carcassiBooleanLanguageThought2023; @piantadosiComputationalOriginRepresentation2021] -->
+
+<!-- ## Language of Thought (LoT) {auto-animate=true} -->
+
+<!-- - Explains systematicity and productivity of thought -->
+<!-- - Infinite expressivity from finite components -->
+
+## Bayesian Program Learning (BPL) [@lakeHumanlevelConceptLearning2015] {auto-animate=true}
+
+- Model for learning new concepts from few examples
+- Uses program induction with domain-specific primitives and grammar
+
+
+
+## Visual Turing test experiment {auto-animate=true}
+
+
+- Participants see characters from foreign alphabet (e.g., Tibetan, Glagolitic)
+
+::: {.fragment}
+![](glagolitic.png){fig-align="center"}
+:::
+
+- Generate new characters in the same style
+
+
+
+
+<!-- ## BPL: Primitives and structure {auto-animate=true} -->
+
+<!-- - Primitives: strokes (lines, curves) in different orientations -->
+
+<!-- ::: {.fragment} -->
+<!-- Hierarchical composition: -->
+<!-- ::: -->
+
+<!-- - Strokes → sub-parts → parts → full character -->
+
+## BPL: Generative process {auto-animate=true}
+
+- Programs define how to draw a character step-by-step
+- Probabilistic grammar governs valid combinations
+- Learning = finding the most likely program given examples
+
+
+## Visual Turing test experiment {auto-animate=true}
+
+- BPL and deep learning models generate candidate characters
+- Participants judge: "human-made" or "machine-made"?
+
+## Results {auto-animate=true}
+
+- BPL-generated characters indistinguishable from human ones
+- Deep learning models easily identified as artificial
+
+## Implications {auto-animate=true}
+
+- Capturing human-like compositionality enables realistic generalization
+- Structure matters: grammar + primitives > pattern matching
+
+## Chapter conclusions {auto-animate=true}
+
+- Program induction explains how people infer algorithmic thinking in others
+- Composition of reusable primitives enables zero-shot learning
+<!-- - BPL demonstrates human-like concept generation -->
+<!-- - Language of Thought provides a framework for structured, generative cognition -->
+
+# Intervention as influence
+
+## From inference to interaction {auto-animate=true}
+
+- ToM, program induction, and active learning apply to static observation
+- Social learning is dynamic: agents influence each other in real time [@chenHierarchicalBayesianModel2024]
+
+## Recursive mentalizing {auto-animate=true}
+
+- Teachers reason about how students will interpret examples
+- Students reason about what teachers intend to communicate
+- Each agent models the other’s inferences — and their uncertainty about each other
+
+<!-- ## The Rational Speech Act (RSA) framework [@degenRationalSpeechAct2023] {auto-animate=true} -->
+
+<!-- - Bayesian model of pragmatic communication -->
+<!-- - Speaker chooses utterance to maximize informativeness under production cost -->
+<!-- - Listener interprets utterance by inverting speaker’s decision process -->
+
+<!-- ## Levels of recursion in RSA {auto-animate=true} -->
+
+<!-- - **Literal listener**: interprets utterance at face value -->
+<!-- - **Pragmatic speaker**: chooses words anticipating literal interpretation -->
+<!-- - **Pragmatic listener**: infers intended meaning by reasoning about speaker -->
+
+
+## Teaching as intervention [@chenHierarchicalBayesianModel2024] {auto-animate=true}
+
+- Task: teach the proportion of colored turtles across islands
+- Each island shows noisy sample (deviates from true proportion)
+- Teacher selects which islands to show; feedback is limited
+
+## Teaching as intervention [@chenHierarchicalBayesianModel2024] {auto-animate=true}
+
+![](turtles.png){width="900" height="400" fig-align="center"}
+
+## Teaching under uncertainty {auto-animate=true}
+
+- Teacher uncertain about student’s prior knowledge
+- Student uncertain about teacher’s assumptions
+- Joint uncertainty requires recursive modeling of each other’s beliefs
+
+## Recursive reasoning in teaching {auto-animate=true}
+
+- Teacher simulates: “If I show this island, how will it shift the student’s estimate?”
+- Uses counterfactual reasoning to evaluate impact of each example
+- Balances informativeness against student’s current understanding
+
+<!-- ## Bayesian hierarchical model of joint inference {auto-animate=true} -->
+
+<!-- ::: {.fragment} -->
+<!-- Models uncertainty at multiple levels: -->
+<!-- ::: -->
+
+<!-- - What does the student believe? -->
+<!-- - What does the student think the teacher believes? -->
+
+
+<!-- ::: {.fragment} -->
+<!-- Enables coordination despite partial information -->
+<!-- ::: -->
+
+<!-- ## Model-free alternatives [@strouseLearningShareHide2018] {auto-animate=true} -->
+
+<!-- - Not all social influence requires deep mentalizing -->
+<!-- - Information-theoretic RL: actions vary in how much they reveal about goals -->
+
+<!-- ## Ambiguity as strategy {auto-animate=true} -->
+
+<!-- :::: {.columns} -->
+
+<!-- ::: {.column width="70%"} -->
+<!-- - In competitive settings: agents hide intentions  -->
+<!-- - In cooperative settings: agents make actions more identifiable  -->
+<!-- ::: -->
+
+<!-- ::: {.column width="30%"} -->
+<!-- ![](comp.png) -->
+	 
+<!-- ![](coop.png) -->
+
+<!-- ::: -->
+
+<!-- :::: -->
+
+
+<!-- ## Model-free vs. model-based reasoning {auto-animate=true} -->
+
+<!-- - **Model-based**: rich inferences via simulation of other’s mind -->
+<!-- - **Model-free**: relies on learned associations, simpler heuristics -->
+<!-- - Evidence supports hybrid use in humans [@tomovMultitaskReinforcementLearning2021] -->
+
+<!-- ## When is recursion necessary? {auto-animate=true} -->
+
+<!-- - Hard inferential problems (e.g., teaching abstract rules) likely require model-based reasoning -->
+<!-- - Simpler or routine interactions may rely on model-free or shallow recursion -->
+
+## Chapter conclusions {auto-animate=true}
+
+- Social learning involves bidirectional, recursive reasoning
+<!-- - RSA and hierarchical Bayesian models capture how people use interventions to shape understanding -->
+- Teaching requires anticipating how examples influence mental models
+<!-- - Both model-based (recursive) and model-free strategies exist - people likely use both adaptively -->
+
+
+
+
+
+
+# Resource-rational mentalizing
+
+## Flexible reasoning vs. computational cost {auto-animate=true}
+
+- People build rich causal models, use recursion, and perform Bayesian updates [@hoPlanningTheoryMind2022]
+- But exact implementation is computationally intractable [@kwisthoutBridgingGapTheory2013]
+
+## Intractability of ideal models {auto-animate=true}
+
+- No closed-form solutions for many Bayesian computations
+- Marginalization over complex hypothesis spaces is prohibitively slow
+- Real-time decisions cannot afford unbounded computation
+
+## Bayesian fundamentalism? {auto-animate=true}
+
+- Ideal Bayesian models describe *what* is computed, not *how* [@marrVisionComputationalInvestigation1982]
+- 'Bayesian fundamentalism' often rejected [@jonesBayesianFundamentalismEnlightenment2011; @chaterImaginaryFundamentalistsUnshocking2011]
+- Human inference is **approximately Bayesian**
+
+## Approximate inference strategies {auto-animate=true}
+
+- Minds use shortcuts that trade accuracy for speed and feasibility
+- Biases are not failures — they may reflect rational adaptation to limits [@rescorlaRealistPerspectiveBayesian2019]
+
+## Sampling with limited resources {auto-animate=true}
+
+- Humans use small-sample approximations (e.g., 1–3 samples from memory) [@vulOneDoneOptimal2014]
+- Similar to particle filters: efficient for sequential belief updating [@luBayesianTheorySequential2016a]
+
+
+<!-- ## Resource-rationality [@liederResourcerationalAnalysisUnderstanding2020] {auto-animate=true} -->
+
+<!-- - The mind selects strategies that **optimize performance under constraints** -->
+
+<!-- ::: {.fragment} -->
+<!-- Not mathematically optimal, but optimal **given**: -->
+<!-- ::: -->
+
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!--   - Working memory capacity -->
+<!--   - Processing speeds -->
+<!-- ::: -->
+  
+<!-- ::: {.column width="50%"} -->
+<!--   - Time pressure -->
+<!--   - Energy budget -->
+<!--   - etc. -->
+<!-- :::   -->
+<!-- :::: -->
+
+
+<!-- ## Resource-rational analysis {auto-animate=true} -->
+
+<!-- ::: {.fragment} -->
+<!-- Define: -->
+<!-- ::: -->
+
+<!-- - Action space -->
+<!-- - Cognitive constraints -->
+<!-- - Time pressure -->
+<!-- - Utility function (e.g., accuracy, speed, effort) -->
+<!-- - Derive: **optimal heuristic** under these bounds -->
+
+<!-- ## Evolutionary perspective {auto-animate=true} -->
+
+<!-- - The mind may not *perform* resource-rational analysis online -->
+<!-- - Instead: evolution shaped efficient heuristics that *appear* rational [@liederResourcerationalAnalysisUnderstanding2020] -->
+
+## Mechanisms for efficiency {auto-animate=true}
+
+- **Local search**: incremental revisions instead of global search [@bramleyLocalSearchEvolution2023]
+- **Pre-compilation & caching**: reuse past programs [@zhaoModelConceptualBootstrapping2024]
+- **Model selection**: switch between model-free, model-based, or hybrid policies [@hoPlanningTheoryMind2022]
+
+## Order effects & compression {auto-animate=true}
+
+- Incremental belief updates explain order sensitivity in learning
+- Grammar-based compression reduces storage needs [@zhaoPoweringCausalGeneralization2022]
+
+
+## Challenge: program induction {auto-animate=true}
+
+- Highly data-efficient: learn from few examples
+- But **computationally expensive**: vast space of possible programs
+- Like language: finite rules → infinite expressions [@ruleSymbolicMetaprogramSearch2024]
+
+## Meta-programs to the rescue [@ruleSymbolicMetaprogramSearch2024] {auto-animate=true}
+
+- **Meta-programs**: programs that edit other programs
+- Include **metaprimitives**: save, delete, copy, transform data
+- Guide search via stochastic hill-climbing
+
+## Meta-program learning {auto-animate=true}
+
+- Task: infer rule mapping input → output lists
+- People revise hypotheses incrementally
+- Model matches human performance with higher efficiency
+
+<!-- ## Toward implementation {auto-animate=true} -->
+
+<!-- - Need to bridge from computational to **algorithmic** and **implementational** levels [@marrVisionComputationalInvestigation1982] -->
+<!-- - Brains are parallel, self-organizing, neuromorphic systems [@indiveriFrontiersNeuromorphicEngineering2011] -->
+
+<!-- ## Neurosymbolic AI {auto-animate=true} -->
+
+<!-- - Combines symbolic reasoning with neural network efficiency [@chaudhuriNeurosymbolicProgramming2021] -->
+<!-- - Potential path to scalable, human-like inference -->
+<!-- - Integrates structured knowledge with learning and approximation -->
+
+## Chapter conclusions {auto-animate=true}
+
+- Idealized models are intractable; cognition must be resource-rational
+- Approximate inference (e.g., sampling, local search) enables feasible computation
+- Meta-level strategies (e.g., meta-programs) improve efficiency
+<!-- - Future progress requires integrating computational, algorithmic, and neural levels -->
+
+
+
+# Implications for human and machine cognition
+
+## AI as thought partner {auto-animate=true}
+
+- Goal: build AI that understands goals, intentions, knowledge, and biases [@collinsBuildingMachinesThat2024; @rabinowitzMachineTheoryMind2018]
+- Must adapt to human cognitive constraints and reasoning patterns
+
+## Requirements for effective collaboration {auto-animate=true}
+
+- Data efficiency: learn from few interactions
+- Flexible generalization: operate beyond training distribution [@lakeBuildingMachinesThat2017a]
+- Transparent reasoning: human-interpretable justifications
+- Cognitive diversity: reflect varied human thinking styles [@rabinowitzMachineTheoryMind2018]
+
+## Contemporary LLMs: capabilities and limits {auto-animate=true}
+
+- Strong at intention inference and prompt adaptation [@ouyangTrainingLanguageModels2022; @weiChainThoughtPrompting2022]
+- Generate diverse, contextually relevant responses [@zhengJudgingLLMasajudgeMTBench2023]
+- But: outputs are statistical approximations, not structured reasoning
+
+## Why LLMs fall short {auto-animate=true}
+
+- Rely on pattern matching over program-like composition
+- Prone to hallucinations and incoherent reasoning [@huangSurveyHallucinationLarge2025; @weiJailbrokenHowDoes2023]
+- Lack of explicit user model limits ToM [@hoPlanningTheoryMind2022]
+
+## Model-based vs. model-free AI {auto-animate=true}
+
+- **Model-free (e.g., LLMs)**: scale with data, but opaque and inflexible
+- **Model-based**: use generative models of cognition - more efficient, interpretable, adaptive
+- **Hybrid approaches** may offer best path forward [@lakeBuildingMachinesThat2017a]
+
+## Key open challenges {auto-animate=true}
+
+- How to model human inductive biases [@ruleSymbolicMetaprogramSearch2024]
+- How to represent rich, compositional knowledge [@piantadosiLogicalPrimitivesThought2016]
+- Diagnosing which algorithm a person is using [@hoPlanningTheoryMind2022]
+
+
+<!-- ## Key open challenges {auto-animate=true} -->
+
+<!-- - Generating new models without retraining [@lakeBuildingMachinesThat2017a] -->
+<!-- - Communicating abstract knowledge effectively [@collinsBuildingMachinesThat2024] -->
+
+## Self-correcting AI systems {auto-animate=true}
+
+- Learning as iterative program improvement [@tenenbaumHowGrowMind2011]
+- AI with ToM can simulate effects of its actions on human partners
+- Enables proactive correction of collaboration failures [@haradaPerspectiveCaseConference2020]
+
+## Human-AI collaboration risks {auto-animate=true}
+
+- Cognitive offloading → dependency and deskilling
+- Poor timing or over-assertiveness → user frustration
+- Anthropomorphism → misplaced trust or blame [@dengDeconstructingEthicsLarge2024]
+
+# My own work
+
+## AI with Theory of Mind [@steyvers2025cognitive] {auto-animate=true}
+
+- People are not always able to use AI in ways that align with their own goals
+- Outsource labor to AI even when inappropriate
+- Disable "annoying" AI assistance even when beneficial 
+- <span style="color:rgb(0,217,71.9)">How to make Human-AI collaboration sustainable?</span>
+
+
+##  Experiment {auto-animate=true .smaller}
+
+
+<span style="color:rgb(0,217,71.9)">Which column has the highest rate of producing black squares?</span>
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.fragment}
+### EASY
+![](/img/grid_scroll.gif){fig-align="center" width="auto" height="400px"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {.fragment}
+
+### HARD
+![](/img/hard.gif){fig-align="center" width="auto" height="400px"}
+:::
+:::
+::::
+
+##  Experiment {auto-animate=true .smaller}
+
+<span style="color:rgb(0,217,71.9)">Which column has the highest rate of producing black squares?</span>
+
+:::: {.columns}
+::: {.column width="50%"}
+### HARD
+![](/img/hard.gif){fig-align="center" width="auto" height="400px"}
+:::
+
+::: {.column width="50%"}
+### EASY
+![](/img/grid_scroll.gif){fig-align="center" width="auto" height="400px"}
+:::
+::::
+
+## No AI {.smaller}
+
+:::: columns
+::: {width="100%"}
+![](/img/grid_scroll.gif){fig-align="center" width="auto" height="400px"}
+
+::: {style="text-align: center;"}
+All trials are answered without help
+:::
+:::
+::::
+
+
+## User-Initiated  {.smaller}
+
+:::: columns
+::: {.column width="60%"}
+![](/img/solicited.gif){fig-align="center" width="auto" height="500px"}
+
+:::
+
+
+::: {.column width="40%"}
+
+![](/img/button.gif){fig-align="center" width="auto" height="200px"}
+
+Request AI via button whenever you like
+
+:::
+
+::::
+
+
+## AI-Initiated (AI-I) {.smaller}
+
+:::: columns
+::: {.column width="60%"}
+![](/img/unprompted.gif){fig-align="center" width="auto" height="500px"}
+
+:::
+
+
+::: {.column width="40%"}
+
+![](/img/toggle.gif){fig-align="center" width="auto" height="200px"}
+
+The AI asks you if you want help
+
+<span style="color:rgb(0,217,71.9)">Can turn AI **future** pop-ups off/on</span>
+
+:::
+
+::::
+
+
+
+## AI-Initiated II
+
+::: aside
+(Assuming AI is on)
+:::
+
+We vary when AI pop-ups show
+
+- <span style="color:rgb(0,217,71.9)">**Always40**</span>: Pop-ups on <span style="color:rgb(0,217,71.9)">all 40 trials</span> 
+- <span style="color:rgb(0,217,71.9)">**Random20**</span>: Pop-ups on <span style="color:rgb(0,217,71.9)">20  random trials</span>
+- <span style="color:rgb(0,217,71.9)">**Difficult20**</span>: Pop-ups on <span style="color:rgb(0,217,71.9)">hardest 20 trials</span> 
+
+
+## Do people use AI productively ? {auto-animate="true"}
+:::: {.columns}
+::: {.column width="50%"}
+::: {.fragment}
+![](/code/bars.png){fig-align="center" width="500px" height="auto"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {.fragment}
+No human-AI complementarity
+:::
+:::
+
+::::
+
+## Do people use AI productively ? {auto-animate="true"}
+:::: {.columns}
+::: {.column width="100%"}
+![](/code/complementarity.png){fig-align="center" width="500px" height="auto"}
+:::
+::::
+
+## Over/under-reliance?  {auto-animate="true"}
+:::: {.columns}
+::: {.column width="100%"}
+::: {.fragment}
+![](/code/use_by_diff1.png){fig-align="center" width="700px" height="auto"}
+:::
+:::
+::::
+
+## Over/under-reliance?  {auto-animate="true"}
+:::: {.columns}
+::: {.column width="100%"}
+![](/code/use_by_diff2.png){fig-align="center" width="700px" height="auto"}
+:::
+::::
+
+## Over/under-reliance?  {auto-animate="true"}
+:::: {.columns}
+::: {.column width="100%"}
+![](/code/use_by_diff3.png){fig-align="center" width="700px" height="auto"}
+:::
+::::
+
+## Over/under-reliance?  {auto-animate="true"}
+:::: {.columns}
+::: {.column width="100%"}
+![](/code/use_by_diff4.png){fig-align="center" width="700px" height="auto"}
+:::
+::::
+
+## Over/under-reliance?  {auto-animate="true"}
+:::: {.columns}
+::: {.column width="100%"}
+![](/code/use_by_diff5.png){fig-align="center" width="700px" height="auto"}
+
+
+:::
+::::
+
+## Turning AI off/on {auto-animate="true"}
+
+:::: {.columns}
+
+::: {.column width="100%"}
+::: {.fragment}
+![](/code/annoyance11.png){fig-align="center" width="600px" height="auto"}
+:::
+:::
+::::
+
+## Turning AI off/on {auto-animate="true"}
+
+
+:::: {.columns}
+::: {.column width="100%"}
+![](/code/annoyance12.png){fig-align="center" width="600px" height="auto"}
+:::
+::::
+
+
+## Turning AI off/on {auto-animate="true"}
+
+:::: {.columns}
+
+::: {.column width="100%"}
+![](/code/annoyance13.png){fig-align="center" width="600px" height="auto"}
+
+:::
+::::
+
+## Turning AI off/on {auto-animate="true"}
+
+:::: {.columns}
+
+::: {.column width="100%"}
+::: {.fragment}
+![](/code/annoyance21.png){fig-align="center" width="600px" height="auto"}
+:::
+:::
+::::
+
+## Turning AI off/on {auto-animate="true"}
+
+:::: {.columns}
+
+::: {.column width="100%"}
+![](/code/annoyance22.png){fig-align="center" width="600px" height="auto"}
+
+:::
+::::
+
+## Turning AI off/on {auto-animate="true"}
+
+:::: {.columns}
+
+::: {.column width="100%"}
+![](/code/annoyance23.png){fig-align="center" width="600px" height="auto"}
+
+:::
+::::
+
+## Turning AI off/on {auto-animate="true"}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+#### Easy to hard
+![](/code/annoyance13.png){fig-align="center" width="750px" height="auto"}
+
+:::
+
+::: {.column width="50%"}
+#### Hard to easy
+![](/code/annoyance23.png){fig-align="center" width="750px" height="auto"}
+
+:::
+::::
+
+
+
+## Cognitive modeling approach (WIP) {auto-animate=true}
+
+- Build model of user’s perceived utility of AI
+- Integrate into **POMDP** for human-aware AI planning
+- AI reasons about when to act vs. withhold advice
+- Avoid over- and under-reliance jointly
+
+<!-- # Other relevant HAIC work -->
+
+<!-- ## Westby & Riedl (2023): hidden profile task {auto-animate=true} -->
+
+<!-- :::: {.columns} -->
+
+<!-- ::: {.column width="60%"} -->
+<!-- - Group solves mystery with distributed information -->
+<!-- - Each participant sees only partial clues -->
+<!-- - Communication limited to graph neighbors -->
+<!-- ::: -->
+
+<!-- ::: {.column width="40%"} -->
+<!-- ![](riedl.png) -->
+<!-- ::: -->
+<!-- :::: -->
+
+
+<!-- ## Modeling with BToM {auto-animate=true} -->
+
+<!-- - Each person modeled via POMDP: tracks beliefs and inferences -->
+<!-- - AI assistant models both **ego** and **alter** beliefs [@westbyCollectiveIntelligenceHumanAI2023] -->
+
+<!-- ## Intervention strategy {auto-animate=true} -->
+
+<!-- - Identify information private to individual -->
+<!-- - Prompt user to share private knowledge -->
+<!-- - Counteracts tendency to focus only on shared information -->
+
+<!-- ## Results {auto-animate=true} -->
+
+<!-- - Simulated teams with BToM-based AI outperform unassisted teams -->
+<!-- - Targeted interventions improve collective intelligence -->
+
+## Future directions for HAIC {auto-animate=true}
+
+- Apply program induction to model and correct human misconceptions [@zhaoModelConceptualBootstrapping2024]
+- Enable AI to infer and adapt to user’s learning trajectory
+- Move from simulation to real-world deployment
+
+## Chapter conclusions {auto-animate=true}
+
+- Current AI lacks structured models of human cognition
+- Model-based approaches can enable more natural collaboration
+- Rich models could anticipate and mitigate human biases
+- Need efficiency gains and empirical validation in real tasks
+
+# Overall conclusions
+
+## Core picture of social cognition {auto-animate=true}
+
+- Human social learning is **model-based**, not just associative
+- Relies on structured, generative models of others’ minds
+- Enables rich inferences from sparse, ambiguous data
+
+## Foundational components {auto-animate=true}
+
+- **Theory of Mind (ToM)**: infer beliefs, goals, and intentions [@bakerRationalQuantitativeAttribution2017a]
+- **Bayesian inference**: update beliefs rationally under uncertainty
+- **Hierarchical models**: separate general from context-specific knowledge [@kempLearningLearnCausal2010]
+
+## Mechanisms for efficiency and generalization {auto-animate=true}
+
+- **Active learning**: select informative interventions to reduce uncertainty [@gureckisSelfDirectedLearningCognitive2012]
+- **Program induction**: represent cognition as executable programs [@lakeHumanlevelConceptLearning2015]
+- **Compositionality**: recombine primitives for zero-shot generalization
+
+## Recursive reasoning in interaction {auto-animate=true}
+
+- Communicators model how messages affect others’ beliefs [@degenRationalSpeechAct2023]
+- Teachers predict how examples shape students’ understanding [@chenHierarchicalBayesianModel2024]
+- Requires resource-rational approximations to remain tractable [@liederResourcerationalAnalysisUnderstanding2020]
+
+## Challenges ahead {auto-animate=true}
+
+- Bridging computational theories with cognitive and neural implementation
+- Scaling model-based approaches to real-world complexity
+- Empirical validation beyond lab tasks and simulations
+
+<!-- ## Human-AI collaboration {auto-animate=true} -->
+
+<!-- - Current LLMs lack transparent, causal models of user cognition -->
+<!-- - Model-based AI (e.g., BToM, POMDPs) can anticipate human biases and needs [@steyvers2025cognitive; @westbyCollectiveIntelligenceHumanAI2023] -->
+<!-- - Goal: AI as **thought partner**, not just pattern matcher -->
+
+<!-- <\!-- ## Final outlook {auto-animate=true} -\-> -->
+
+<!-- ::: {.fragment} -->
+<!-- The identified path forward requires: -->
+<!-- ::: -->
+
+<!-- - More efficient algorithms (e.g., meta-programs, neurosymbolic AI) -->
+<!-- - Integration across levels: computational, algorithmic, implementational -->
+<!-- - Real-world deployment and testing -->
+
+<!-- ## Final outlook {auto-animate=true} -->
+
+<!-- - Ultimate aim: AI that understands *how* and *why* people think -->
+<!-- - Such systems could enable natural, adaptive, and mutually beneficial collaboration -->
+
+# The End
+
+##
+

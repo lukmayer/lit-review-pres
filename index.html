@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-2b3e328b71be8d25427581baeb23079b.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.30">
+
+  <meta name="author" content="Lukas William Mayer">
+  <meta name="dcterms.date" content="2025-11-20">
+  <title>How do we build and update models of other people?</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-c830da4d1e7cca1972dc7da5d46fbcf7.css">
+  <link rel="stylesheet" href="custom.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/verticator/verticator.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-excalidraw/excalidraw.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-dark">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">How do we build and update models of other people?</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Lukas William Mayer 
+</div>
+</div>
+</div>
+
+  <p class="date">2025-11-20</p>
+</section>
+<section>
+<section id="introduction" class="title-slide slide level1 center">
+<h1>Introduction</h1>
+<style>
+  .reveal .slide .csl-entry {
+  display: none;          /* suppress the reference text */
+  }
+  .reveal .slide aside,
+  .reveal .slide div.aside {
+      color: rgb(180, 180, 180);
+  }
+  .reveal .footer {
+    color: rgb(180, 180, 180);
+}
+
+</style>
+</section>
+<section id="classroom-scenario" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+
+<img data-src="student.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="classroom-scenario-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<div class="r-stack">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="paper.jpg" class="quarto-figure quarto-figure-center" width="700" height="550"></p>
+</figure>
+</div>
+<div class="fragment fade-in">
+<div style="font-size: 2em; color: black;">
+<p><span class="math inline">\(\frac{1}{2} + \frac{1}{3} = ?\)</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="classroom-scenario-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<div class="r-stack">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="paper.jpg" class="quarto-figure quarto-figure-center" width="700" height="550"></p>
+</figure>
+</div>
+<div style="font-size: 2em; color: black;">
+<p><span class="math inline">\(\frac{1}{2} + \frac{1}{3} = \frac{2}{5}\)</span></p>
+</div>
+<div class="fragment">
+<div style="font-size: 8em; color: red;">
+<p>X</p>
+</div>
+</div>
+</div>
+</section>
+<section id="classroom-scenario-3" class="slide level2" data-auto-animate="true" data-auto-animate-easing="ease-in-out">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<p><br>
+</p>
+<div style="text-align: center;">
+<svg data-id="circle" viewbox="0 0 200 200" width="400" height="400" style="margin: auto;">
+<circle cx="100" cy="100" r="100" fill="#2780e3"></circle>
+</svg>
+</div>
+</section>
+<section id="classroom-scenario-4" class="slide level2" data-auto-animate="true" data-auto-animate-easing="ease-in-out">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<p><br>
+</p>
+<div style="text-align: center;">
+<svg data-id="circle" viewbox="0 0 200 200" width="400" height="400" style="margin: auto;">
+<path d="M 100,100 L 100,0 A 100,100 0 0,1 186.6,50 Z" fill="#2780e3"></path> <path d="M 100,100 L 186.6,50 A 100,100 0 0,1 186.6,150 Z" fill="#3fb618"></path> <path d="M 100,100 L 186.6,150 A 100,100 0 0,1 100,200 Z" fill="#e83e8c"></path> <path d="M 100,100 L 100,200 A 100,100 0 0,1 13.4,150 Z" fill="#ff7f0e"></path> <path d="M 100,100 L 13.4,150 A 100,100 0 0,1 13.4,50 Z" fill="#9467bd"></path> <path d="M 100,100 L 13.4,50 A 100,100 0 0,1 100,0 Z" fill="#8c564b"></path>
+</svg>
+</div>
+</section>
+<section id="classroom-scenario-5" class="slide level2" data-auto-animate="true" data-auto-animate-easing="ease-in-out">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<p><br>
+</p>
+<div style="text-align: center;">
+<svg data-id="circle" viewbox="0 0 200 200" width="400" height="400" style="margin: auto;">
+<path data-id="sec1" d="M 100,100 L 100,0 A 100,100 0 0,1 186.6,50 Z" fill="#2780e3"></path> <path data-id="sec2" d="M 100,100 L 186.6,50 A 100,100 0 0,1 186.6,150 Z" fill="#2780e3"></path> <path data-id="sec3" d="M 100,100 L 186.6,150 A 100,100 0 0,1 100,200 Z" fill="#e83e8c"></path> <path data-id="sec4" d="M 100,100 L 100,200 A 100,100 0 0,1 13.4,150 Z" fill="#ff7f0e"></path> <path data-id="sec5" d="M 100,100 L 13.4,150 A 100,100 0 0,1 13.4,50 Z" fill="#9467bd"></path> <path data-id="sec6" d="M 100,100 L 13.4,50 A 100,100 0 0,1 100,0 Z" fill="#8c564b"></path>
+</svg>
+</div>
+</section>
+<section id="classroom-scenario-6" class="slide level2" data-auto-animate="true" data-auto-animate-easing="ease-in-out">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<p><br>
+</p>
+<div style="text-align: center;">
+<svg data-id="circle" viewbox="0 0 200 200" width="400" height="400" style="margin: auto;">
+<path data-id="sec1" d="M 100,100 L 100,0 A 100,100 0 0,1 186.6,50 Z" fill="#2780e3"></path> <path data-id="sec2" d="M 100,100 L 186.6,50 A 100,100 0 0,1 186.6,150 Z" fill="#2780e3"></path> <path data-id="sec3" d="M 100,100 L 186.6,150 A 100,100 0 0,1 100,200 Z" fill="#3fb618"></path> <path data-id="sec4" d="M 100,100 L 100,200 A 100,100 0 0,1 13.4,150 Z" fill="#3fb618"></path> <path data-id="sec5" d="M 100,100 L 13.4,150 A 100,100 0 0,1 13.4,50 Z" fill="#3fb618"></path> <path data-id="sec6" d="M 100,100 L 13.4,50 A 100,100 0 0,1 100,0 Z" fill="#8c564b"></path>
+</svg>
+</div>
+</section>
+<section id="classroom-scenario-7" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<ul>
+<li class="fragment">Find the common denominator of all input fractions</li>
+<li class="fragment">Convert each input to the shared denomination</li>
+<li class="fragment">Add the numerators together</li>
+</ul>
+</section>
+<section id="classroom-scenario-8" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<div class="r-stack">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="paper.jpg" class="quarto-figure quarto-figure-center" width="700" height="550"></p>
+</figure>
+</div>
+<div class="fragment fade-in">
+<div style="font-size: 2em; color: black;">
+<p><span class="math inline">\(\frac{1}{4} + \frac{2}{3} = ?\)</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="classroom-scenario-9" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Classroom scenario</h2>
+<div class="r-stack">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="paper.jpg" class="quarto-figure quarto-figure-center" width="700" height="550"></p>
+</figure>
+</div>
+<div style="font-size: 2em; color: black;">
+<p><span class="math inline">\(\frac{1}{4} + \frac{2}{3} = \frac{11}{12}\)</span></p>
+</div>
+<div class="fragment">
+<div style="font-size: 8em; color: green;">
+<p>✓</p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-intractibility-of-the-everyday" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">The intractibility of the everyday</h2>
+<p>Infinite set of possible:</p>
+<ul>
+<li class="fragment">rules</li>
+<li class="fragment">teaching strategies</li>
+<li class="fragment">examples</li>
+<li class="fragment">etc.</li>
+</ul>
+</section>
+<section id="the-intractibility-of-the-everyday-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">The intractibility of the everyday</h2>
+<p>How to:</p>
+<ul>
+<li class="fragment">decode the learning intent of examples?</li>
+<li class="fragment">assess &amp; communicate own understanding?</li>
+<li class="fragment">ask for clarifications?</li>
+</ul>
+</section>
+<section id="inference-value" class="slide level2">
+<h2>Inference value</h2>
+<ul>
+<li class="fragment">few examples</li>
+<li class="fragment">little feedback</li>
+<li class="fragment">abstract concept</li>
+<li class="fragment">infinite generalizability</li>
+</ul>
+</section>
+<section id="compositionality-is-key" class="slide level2">
+<h2>Compositionality is key</h2>
+<div class="fragment">
+<p><code>add_fractions(xs::Rational{Int}...) = sum(xs)</code></p>
+</div>
+<ul>
+<li class="fragment">adding fractions is not a hard problem</li>
+<li class="fragment">composing a causal program for it from few examples (if any) is a hard problem <span class="citation" data-cites="bramleyLocalSearchEvolution2023">(<a href="#/section" role="doc-biblioref" onclick="">Bramley et al. 2023</a>)</span></li>
+</ul>
+</section></section>
+<section>
+<section id="purpose-scope-outline" class="title-slide slide level1 center">
+<h1>Purpose, Scope, Outline</h1>
+
+</section>
+<section id="purpose" class="slide level2">
+<h2>Purpose</h2>
+<ul>
+<li class="fragment">How do we draw rich inferences from other people’s behavior?</li>
+<li class="fragment">What are the components that give rise to this ability?</li>
+<li class="fragment">How holistic is our understanding of these mechanisms?</li>
+<li class="fragment">What are the implications for machine cognition?</li>
+</ul>
+<!-- ## Synopsis -->
+<!-- - People build sophisticated causal models to reason about people -->
+<!-- - There are still many open questions -->
+<!-- - Modelling people's reasoning processes could prove invaluable for AI -->
+<!-- ## Key components -->
+<!-- - Bayesian Inference -->
+<!-- - Active learning -->
+<!-- - Hierarchical representations -->
+<!-- - Program induction -->
+<!-- - Resource-rationality -->
+</section>
+<section id="outline-iii" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Outline I/II</h2>
+<ul>
+<li class="fragment">Theory of Mind (ToM) as a causal model</li>
+<li class="fragment">Active learning of (hierarchical) causal models</li>
+<li class="fragment">Program induction for knowledge construction</li>
+</ul>
+</section>
+<section id="outline-iiii" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Outline II/II</h2>
+<ul>
+<li class="fragment">Recursivity for social inference</li>
+<li class="fragment">Tractability via resource-rationality</li>
+<li class="fragment">Causal models for Human-AI collaboration</li>
+</ul>
+</section></section>
+<section>
+<section id="tom-as-a-causal-model" class="title-slide slide level1 center">
+<h1>ToM as a causal model</h1>
+
+</section>
+<section id="theory-of-mind-tom" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Theory of Mind (ToM)</h2>
+<ul>
+<li class="fragment">Cognitive ability to infer unobservable mental states from behavior <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a hoCommunicationActionPlanning2021">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>; <a href="#/section" role="doc-biblioref" onclick="">Ho et al. 2021</a>)</span></li>
+<li class="fragment">Enables rich inferences from sparse, ambiguous data</li>
+</ul>
+<!-- ## Theory of Mind (ToM) {auto-animate=true} -->
+<!-- - Emerges in early childhood [@grossewiesmannTwoSystemsThinking2020; @sodianHowDoesChildrens2020] -->
+<!-- - Model for human-like social reasoning [@bakerActionUnderstandingInverse2009a; @rabinowitzMachineTheoryMind2018] -->
+</section>
+<section id="tom-as-a-causal-framework" class="slide level2">
+<h2>ToM as a causal framework</h2>
+<ul>
+<li class="fragment">Observers reason about <strong>causes</strong> of behavior, not just surface patterns</li>
+<li class="fragment">Focus on <em>why</em> an agent acts → theories about abstract intentions</li>
+<li class="fragment">Contrasts with input-output mappings: enables flexible reasoning in novel settings <span class="citation" data-cites="hoPlanningTheoryMind2022">(<a href="#/section" role="doc-biblioref" onclick="">Ho, Saxe, and Cushman 2022</a>)</span></li>
+</ul>
+</section>
+<section id="inverse-reinforcement-learning-irl" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Inverse Reinforcement Learning (IRL)</h2>
+<ul>
+<li class="fragment">Framework for goal inference via “inverse planning” <span class="citation" data-cites="bakerActionUnderstandingInverse2009a">(<a href="#/section" role="doc-biblioref" onclick="">Baker, Saxe, and Tenenbaum 2009</a>)</span></li>
+<li class="fragment">Assumption: agents act rationally to maximize utility</li>
+<li class="fragment">Observer infers likely goals from observed actions</li>
+</ul>
+</section>
+<section id="inverse-reinforcement-learning-irl-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Inverse Reinforcement Learning (IRL)</h2>
+<ul>
+<li class="fragment">Captures sub-goals and goal changes</li>
+<li class="fragment"><strong>BUT</strong>: assumes perfect knowledge</li>
+</ul>
+</section>
+<section id="bayesian-theory-of-mind-btom" class="slide level2">
+<h2>Bayesian Theory of Mind (BToM)</h2>
+<ul>
+<li class="fragment">Extends inverse planning by modeling <strong>belief states</strong> <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>)</span></li>
+<li class="fragment">Agent modeled as a <strong>POMDP</strong> (Partially-Observable Markov Decision Process)</li>
+<li class="fragment">Observer performs Bayesian inference over distribution of POMDPs</li>
+</ul>
+<!-- ## The POMDP in BToM {auto-animate=true} -->
+<!-- - Observed agent is <span style="color:rgb(0,217,71.9)">utility-maximizing</span> but uncertain about <span style="color:rgb(0,217,71.9)">world state</span> -->
+<!-- - Forms efficient <span style="color:rgb(0,217,71.9)">plans</span> based on current <span style="color:rgb(0,217,71.9)">knowledge</span> -->
+<!-- - <span style="color:rgb(0,217,71.9)">Beliefs</span> = probability distributions over <span style="color:rgb(0,217,71.9)">states</span> -->
+<!-- ## The POMDP in BToM {auto-animate=true} -->
+<!-- - <span style="color:rgb(0,217,71.9)">Goals</span> = <span style="color:rgb(0,217,71.9)">utility function</span> mapping <span style="color:rgb(0,217,71.9)">rewards</span> to <span style="color:rgb(0,217,71.9)">outcomes</span> -->
+<!-- - <span style="color:rgb(0,217,71.9)">Actions</span> involve <span style="color:rgb(0,217,71.9)">cost</span> → trade-off between <span style="color:rgb(0,217,71.9)">reward</span> and <span style="color:rgb(0,217,71.9)">effort</span> -->
+<!-- ## BToM: Inference process {auto-animate=true} -->
+<!-- - Observer performs <span style="color:rgb(0,217,71.9)">Bayesian inference</span> over possible <span style="color:rgb(0,217,71.9)">POMDPs</span> -->
+<!-- - Infers likely <span style="color:rgb(0,217,71.9)">goals</span> from observed <span style="color:rgb(0,217,71.9)">actions</span> and assumed <span style="color:rgb(0,217,71.9)">beliefs</span> -->
+<!-- - Original model: <span style="color:rgb(0,217,71.9)">goals fixed</span>, <span style="color:rgb(0,217,71.9)">beliefs updated</span> [@bakerRationalQuantitativeAttribution2017a] -->
+<!-- ## BToM: Inference process {auto-animate=true} -->
+<!-- - Extensions for sub-goals and goal changes [@diaconescuInferringIntentionsOthers2014; @nakahashiModelingHumanUnderstanding2016] -->
+<!-- - Output: <span style="color:rgb(0,217,71.9)">posterior distribution</span> over possible <span style="color:rgb(0,217,71.9)">agent strategies</span> -->
+</section>
+<section id="empirical-support-for-btom-bakerrationalquantitativeattribution2017a" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Empirical support for BToM <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>)</span></h2>
+<h3 id="experiment-1-food-truck-preference">Experiment 1: Food truck preference</h3>
+<ul>
+<li class="fragment">Hungry student chooses among 3 food trucks with uncertain locations</li>
+<li class="fragment">Two parking spots: near and far</li>
+<li class="fragment">Participants observe agent trajectory</li>
+</ul>
+</section>
+<section id="experiment-1-food-truck-preference-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experiment 1: Food truck preference</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="baker_e1.png" class="quarto-figure quarto-figure-center" width="700" height="450"></p>
+</figure>
+</div>
+</section>
+<section id="empirical-support-for-btom-bakerrationalquantitativeattribution2017a-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Empirical support for BToM <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>)</span></h2>
+<h3 data-auto-animate="true" id="experiment-1-food-truck-preference-2">Experiment 1: Food truck preference</h3>
+<ul>
+<li class="fragment">Rate desirability of trucks and agent’s expectations</li>
+<li class="fragment">BToM outperforms alternatives in predicting both <strong>desirability</strong> and <strong>belief</strong> judgments</li>
+</ul>
+</section>
+<section id="empirical-support-for-btom-bakerrationalquantitativeattribution2017a-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Empirical support for BToM <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>)</span></h2>
+<h3 id="experiment-2-world-state-inference">Experiment 2: World state inference</h3>
+<ul>
+<li class="fragment">Participants know agent’s preferences</li>
+<li class="fragment">Observe agent navigate partial/complete paths to best truck</li>
+</ul>
+</section>
+<section id="experiment-2-world-state-inference-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experiment 2: World state inference</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="baker_e2.png" class="quarto-figure quarto-figure-center" width="700" height="450"></p>
+</figure>
+</div>
+</section>
+<section id="empirical-support-for-btom-bakerrationalquantitativeattribution2017a-3" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Empirical support for BToM <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>)</span></h2>
+<h3 id="experiment-2-world-state-inference-2">Experiment 2: World state inference</h3>
+<ul>
+<li class="fragment">Judge likelihood of world layouts</li>
+<li class="fragment">BToM matches human judgments</li>
+</ul>
+</section>
+<section id="chapter-conclusions" class="slide level2">
+<h2>Chapter conclusions</h2>
+<ul>
+<li class="fragment">BToM explains how people infer goals under uncertainty</li>
+<li class="fragment">Combines rational action assumption with belief modeling</li>
+<li class="fragment">Supported by behavioral data across multiple tasks</li>
+<li class="fragment">Provides a computational foundation for social cognition</li>
+</ul>
+</section></section>
+<section>
+<section id="actively-learning-to-learn-causal-models" class="title-slide slide level1 center">
+<h1>Actively learning to learn causal models</h1>
+
+</section>
+<section id="limitations-of-passive-observation" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Limitations of passive observation</h2>
+<ul>
+<li class="fragment">ToM enables inference from behavior, but observation alone is insufficient <span class="citation" data-cites="gureckisSelfDirectedLearningCognitive2012">(<a href="#/section" role="doc-biblioref" onclick="">Gureckis and Markant 2012</a>)</span> <!-- - Ambiguous correlations: cannot distinguish $A \rightarrow B$, $B \rightarrow A$, or $C \rightarrow A,B$ --></li>
+</ul>
+<!-- ## Limitations of passive observation {auto-animate=true} -->
+<ul>
+<li class="fragment">“Correlation ≠ causation”: structural uncertainty limits model identification</li>
+<li class="fragment">Need <strong>interventions</strong> to disambiguate causal direction <span class="citation" data-cites="steyversInferringCausalNetworks2003a">(<a href="#/section" role="doc-biblioref" onclick="">Steyvers et al. 2003</a>)</span></li>
+</ul>
+<!-- ## Causal models & interventions {auto-animate=true} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- - Causal model: directed graph (Bayesian network), e.g., $A \rightarrow C$ -->
+<!-- - Nodes = events, edges = causal relationships -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- ![](bayesnet.png){width="700" height="450" fig-align="center"} -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Causal models & interventions {auto-animate=true} -->
+<!-- - **Intervention**: fix a node’s value (e.g., set $A = 1$) and observe effects -->
+<!-- - Breaks symmetry: reveals directionality in causal relationships [@jiangActivelyLearningLearn2024] -->
+</section>
+<section id="active-learning" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Active learning</h2>
+<ul>
+<li class="fragment">Use interventions as experiments to efficiently reduce uncertainty <span class="citation" data-cites="gongActiveCausalStructure2023">(<a href="#/section" role="doc-biblioref" onclick="">Gong et al. 2023</a>)</span></li>
+<li class="fragment">Not all actions are equally informative</li>
+<li class="fragment">Goal: optimize learning by selecting informative interventions <span class="citation" data-cites="bramleyConservativeForgetfulScholars2015">(<a href="#/section" role="doc-biblioref" onclick="">Bramley, Lagnado, and Speekenbrink 2015</a>)</span></li>
+</ul>
+</section>
+<section id="human-intervention-strategies" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Human intervention strategies</h2>
+<ul>
+<li class="fragment">People adapt selection strategy to context <span class="citation" data-cites="coenenStrategiesInterveneCausal2015">(<a href="#/section" role="doc-biblioref" onclick="">Coenen, Rehder, and Gureckis 2015</a>)</span></li>
+<li class="fragment">Focus on recent outcomes, limited lookahead <span class="citation" data-cites="bramleyConservativeForgetfulScholars2015">(<a href="#/section" role="doc-biblioref" onclick="">Bramley, Lagnado, and Speekenbrink 2015</a>)</span></li>
+<li class="fragment">Struggle with complex structures (e.g., common-cause vs.&nbsp;chain) <span class="citation" data-cites="bramleyFormalizingNeurathShip2017">(<a href="#/section" role="doc-biblioref" onclick="">Bramley et al. 2017</a>)</span></li>
+</ul>
+<!-- ## Active vs. passive learning {auto-animate=true} -->
+<!-- - **Yoked designs**: active learners vs. passive observers receiving same data [@gureckisSelfDirectedLearningCognitive2012] -->
+<!-- - Active learners gain deeper understanding despite identical input -->
+<!-- ## Active vs. passive learning {auto-animate=true} -->
+<!-- - Forming & testing hypotheses leads to richer mental models -->
+<!-- - Direct engagement supports better causal inference -->
+<!-- ## Social extension {auto-animate=true} -->
+<!-- - In social contexts: interventions = questions, probes, feedback -->
+<!-- - Example: casually asking about a friend’s golf kit preferences for gift planning -->
+<!-- ## Social extension {auto-animate=true} -->
+<!-- - Goal: reduce uncertainty about hidden preferences/knowledge -->
+<!-- - Efficient questioning reveals more than passive observation [@hoPlanningTheoryMind2022] -->
+</section>
+<section id="seeking-vs-re-using" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Seeking vs re-using</h2>
+<ul>
+<li class="fragment">Another class scenario, now teaching gym (same student)</li>
+<li class="fragment">Learning in one context (math class) should inform another (gym class)</li>
+<li class="fragment">But: not all knowledge transfers (fractions → ping pong?)</li>
+</ul>
+</section>
+<section id="the-need-for-generalization" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">The need for generalization</h2>
+<ul>
+<li class="fragment">Key question: what aspects of a person’s model are <strong>transferable</strong>?</li>
+<li class="fragment">Personality, learning attitude, physical traits → likely generalizable</li>
+<li class="fragment">Specific knowledge (e.g., fractions) → context-bound</li>
+</ul>
+</section>
+<section id="learning-to-learn" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Learning to learn</h2>
+<ul>
+<li class="fragment">Also known as: meta-learning, transfer learning, lifelong learning <span class="citation" data-cites="kempLearningLearnCausal2010">(<a href="#/section" role="doc-biblioref" onclick="">Kemp, Goodman, and Tenenbaum 2010</a>)</span></li>
+<li class="fragment">Goal: extract reusable patterns across tasks and domains</li>
+</ul>
+</section>
+<section id="hierarchical-bayesian-models-kemplearninglearncausal2010" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Hierarchical Bayesian models <span class="citation" data-cites="kempLearningLearnCausal2010">(<a href="#/section" role="doc-biblioref" onclick="">Kemp, Goodman, and Tenenbaum 2010</a>)</span></h2>
+<p>Three-level structure:</p>
+<ul>
+<li class="fragment"><strong>Top</strong>: causal schemata (abstract knowledge)</li>
+<li class="fragment"><strong>Middle</strong>: situation-specific causal models</li>
+<li class="fragment"><strong>Bottom</strong>: observable data</li>
+</ul>
+<!-- ## Hierarchical Bayesian models {auto-animate=true} -->
+<!-- - High-level schemata guide interpretation of new situations -->
+<!-- - Lower-level data update both local models and abstract schemata -->
+<!-- - Enables rapid adaptation and zero-shot generalization -->
+</section>
+<section id="experimental-support-blicket-detector" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experimental support: blicket detector</h2>
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="blicket.png" class="quarto-figure quarto-figure-center" width="800" height="200"></p>
+</figure>
+</div>
+</div>
+<ul>
+<li class="fragment">Blocks placed in a box → may activate it probabilistically</li>
+<li class="fragment">Participants infer causal properties from activation patterns</li>
+</ul>
+<!-- ## Experiment 1 & 2: belief updating [@kempLearningLearnCausal2010] {auto-animate=true} -->
+<!-- - Observe blocks with varying activation probabilities -->
+<!-- - Rate likelihood of future activations -->
+<!-- - Introduce new blocks: observe rare event -->
+<!-- ## Experiment 1 & 2: belief updating {auto-animate=true} -->
+<!-- - People rapidly update beliefs based on new evidence -->
+<!-- - Model captures shift in posterior after surprising observations -->
+</section>
+<section id="experiment-3-zero-shot-generalization" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experiment 3: zero-shot generalization</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="blicket2.png" class="quarto-figure quarto-figure-center" width="800" height="200"></p>
+</figure>
+</div>
+<ul>
+<li class="fragment">Blocks categorized by appearance</li>
+<li class="fragment">Only one category frequently activates machine</li>
+<li class="fragment">New blocks are category members</li>
+</ul>
+</section>
+<section id="experiment-3-zero-shot-generalization-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experiment 3: zero-shot generalization</h2>
+<ul>
+<li class="fragment">People assign high activation likelihood to new blocks from “strong” category</li>
+<li class="fragment">Demonstrates abstraction: generalization without direct data</li>
+</ul>
+<!-- ## Experiment 4: latent structure inference {auto-animate=true} -->
+<!-- - Two-block combinations tested -->
+<!-- - Hidden categories govern interactions (e.g., inhibition) -->
+<!-- - Participants infer latent rules from sparse data -->
+<!-- ## Experiment 4: latent structure inference {auto-animate=true} -->
+<!-- - After one trial with new block, people revise predictions accurately -->
+<!-- - Model and data align: humans infer and generalize latent structure -->
+<!-- ## Overhypotheses across tasks [@jiangActivelyLearningLearn2024] {auto-animate=true} -->
+<!-- - People trade off short-term vs. long-term learning -->
+<!-- - Choose interventions that reveal **overhypotheses** — abstract rules across tasks -->
+<!-- ## Overhypotheses across tasks {auto-animate=true} -->
+<!-- - Successive tasks share functional forms (e.g., additive vs. multiplicative) -->
+<!-- - Transfer improves performance in harder, combinatorial tasks -->
+<!-- ## Overhypotheses across tasks {auto-animate=true} -->
+<!-- - Full model (with overhypotheses + task transfer) best predicts human behavior -->
+<!-- - Ablated versions fail to capture intervention choices -->
+</section>
+<section id="chapter-conclusions-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Chapter conclusions</h2>
+<ul>
+<li class="fragment">Active learning via interventions enables efficient causal discovery</li>
+<li class="fragment">Hierarchical models support generalization across objects and tasks</li>
+<li class="fragment">Humans prioritize abstract, reusable knowledge</li>
+</ul>
+</section></section>
+<section>
+<section id="programming-the-mind" class="title-slide slide level1 center">
+<h1>Programming the mind</h1>
+
+</section>
+<section id="beyond-statistical-associations" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Beyond statistical associations</h2>
+<ul>
+<li class="fragment">Active learning builds causal models from interventions</li>
+<li class="fragment">But understanding the <em>how</em> and <em>why</em> requires deeper mechanism-level knowledge <span class="citation" data-cites="piantadosiComputationalOriginRepresentation2021">(<a href="#/section" role="doc-biblioref" onclick="">Piantadosi 2021</a>)</span></li>
+</ul>
+</section>
+<section id="the-mind-as-a-collection-of-programs" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">The mind as a collection of programs</h2>
+<ul>
+<li class="fragment">Cognition as program execution: transformations of knowledge via logical operations <span class="citation" data-cites="ruleLearningListConcepts2018 piantadosiLogicalPrimitivesThought2016">(<a href="#/section" role="doc-biblioref" onclick="">J. Rule et al. 2018</a>; <a href="#/section" role="doc-biblioref" onclick="">Piantadosi, Tenenbaum, and Goodman 2016</a>)</span></li>
+<li class="fragment">Each “program” = a reusable, structured process</li>
+</ul>
+</section>
+<section id="program-induction" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Program induction</h2>
+<ul>
+<li class="fragment">Goal: infer the algorithmic structure underlying behavior <span class="citation" data-cites="bramleyLocalSearchEvolution2023 ruleChildHacker2020">(<a href="#/section" role="doc-biblioref" onclick="">Bramley et al. 2023</a>; <a href="#/section" role="doc-biblioref" onclick="">J. S. Rule, Tenenbaum, and Piantadosi 2020</a>)</span></li>
+<li class="fragment">Not just “what causes what” → “how does input become output?”</li>
+</ul>
+<!-- ## Program vs. statistical learning {auto-animate=true} -->
+<!-- - Statistical learning: learns input-output associations from data -->
+<!-- - Program induction: infers generative mechanism — a **model of the process** -->
+</section>
+<section id="key-advantage-compositionality" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Key advantage: compositionality</h2>
+<ul>
+<li class="fragment">Programs can be recombined to solve novel problems <span class="citation" data-cites="lakeBuildingMachinesThat2017a">(<a href="#/section" role="doc-biblioref" onclick="">Lake et al. 2017</a>)</span></li>
+<li class="fragment">Enables zero-shot generalization despite no direct experience</li>
+</ul>
+</section>
+<section id="real-world-example-bike-brake-repair" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Real-world example: bike brake repair</h2>
+<ul>
+<li class="fragment">Verbal instructions → mental program construction</li>
+<li class="fragment">Combine known subroutines: tool use, mechanical understanding</li>
+</ul>
+<!-- ## Real-world example: bike brake repair {auto-animate=true} -->
+<!-- - Specific prior experience swapping brake pads not strictly needed -->
+<!-- - Compose existing programs into new solution [@luettgauDecomposingDynamicalSubprocesses2024] -->
+</section>
+<section id="few-shot-learning-in-humans" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Few-shot learning in humans</h2>
+<ul>
+<li class="fragment">People solve new problems with minimal examples</li>
+<li class="fragment">Contrasts with standard ML: relies on large training sets for model-free mapping <span class="citation" data-cites="lakeHumanlevelConceptLearning2015">(<a href="#/section" role="doc-biblioref" onclick="">Lake, Salakhutdinov, and Tenenbaum 2015</a>)</span></li>
+</ul>
+<!-- ## Language of Thought (LoT) {auto-animate=true} -->
+<!-- - Cognitive architecture based on: -->
+<!--   - **Primitives**: elementary operations or features -->
+<!--   - **Relations**: combinatorial rules (e.g., sequence, parallel) -->
+<!--   - **Grammar**: probabilistic constraints on valid combinations [@carcassiBooleanLanguageThought2023; @piantadosiComputationalOriginRepresentation2021] -->
+<!-- ## Language of Thought (LoT) {auto-animate=true} -->
+<!-- - Explains systematicity and productivity of thought -->
+<!-- - Infinite expressivity from finite components -->
+</section>
+<section id="bayesian-program-learning-bpl-lakehumanlevelconceptlearning2015" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Bayesian Program Learning (BPL) <span class="citation" data-cites="lakeHumanlevelConceptLearning2015">(<a href="#/section" role="doc-biblioref" onclick="">Lake, Salakhutdinov, and Tenenbaum 2015</a>)</span></h2>
+<ul>
+<li class="fragment">Model for learning new concepts from few examples</li>
+<li class="fragment">Uses program induction with domain-specific primitives and grammar</li>
+</ul>
+</section>
+<section id="visual-turing-test-experiment" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Visual Turing test experiment</h2>
+<ul>
+<li class="fragment">Participants see characters from foreign alphabet (e.g., Tibetan, Glagolitic)</li>
+</ul>
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="glagolitic.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+<ul>
+<li class="fragment">Generate new characters in the same style</li>
+</ul>
+<!-- ## BPL: Primitives and structure {auto-animate=true} -->
+<!-- - Primitives: strokes (lines, curves) in different orientations -->
+<!-- ::: {.fragment} -->
+<!-- Hierarchical composition: -->
+<!-- ::: -->
+<!-- - Strokes → sub-parts → parts → full character -->
+</section>
+<section id="bpl-generative-process" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">BPL: Generative process</h2>
+<ul>
+<li class="fragment">Programs define how to draw a character step-by-step</li>
+<li class="fragment">Probabilistic grammar governs valid combinations</li>
+<li class="fragment">Learning = finding the most likely program given examples</li>
+</ul>
+</section>
+<section id="visual-turing-test-experiment-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Visual Turing test experiment</h2>
+<ul>
+<li class="fragment">BPL and deep learning models generate candidate characters</li>
+<li class="fragment">Participants judge: “human-made” or “machine-made”?</li>
+</ul>
+</section>
+<section id="results" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Results</h2>
+<ul>
+<li class="fragment">BPL-generated characters indistinguishable from human ones</li>
+<li class="fragment">Deep learning models easily identified as artificial</li>
+</ul>
+</section>
+<section id="implications" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Implications</h2>
+<ul>
+<li class="fragment">Capturing human-like compositionality enables realistic generalization</li>
+<li class="fragment">Structure matters: grammar + primitives &gt; pattern matching</li>
+</ul>
+</section>
+<section id="chapter-conclusions-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Chapter conclusions</h2>
+<ul>
+<li class="fragment">Program induction explains how people infer algorithmic thinking in others</li>
+<li class="fragment">Composition of reusable primitives enables zero-shot learning <!-- - BPL demonstrates human-like concept generation --> <!-- - Language of Thought provides a framework for structured, generative cognition --></li>
+</ul>
+</section></section>
+<section>
+<section id="intervention-as-influence" class="title-slide slide level1 center">
+<h1>Intervention as influence</h1>
+
+</section>
+<section id="from-inference-to-interaction" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">From inference to interaction</h2>
+<ul>
+<li class="fragment">ToM, program induction, and active learning apply to static observation</li>
+<li class="fragment">Social learning is dynamic: agents influence each other in real time <span class="citation" data-cites="chenHierarchicalBayesianModel2024">(<a href="#/section" role="doc-biblioref" onclick="">Chen et al. 2024</a>)</span></li>
+</ul>
+</section>
+<section id="recursive-mentalizing" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Recursive mentalizing</h2>
+<ul>
+<li class="fragment">Teachers reason about how students will interpret examples</li>
+<li class="fragment">Students reason about what teachers intend to communicate</li>
+<li class="fragment">Each agent models the other’s inferences — and their uncertainty about each other</li>
+</ul>
+<!-- ## The Rational Speech Act (RSA) framework [@degenRationalSpeechAct2023] {auto-animate=true} -->
+<!-- - Bayesian model of pragmatic communication -->
+<!-- - Speaker chooses utterance to maximize informativeness under production cost -->
+<!-- - Listener interprets utterance by inverting speaker’s decision process -->
+<!-- ## Levels of recursion in RSA {auto-animate=true} -->
+<!-- - **Literal listener**: interprets utterance at face value -->
+<!-- - **Pragmatic speaker**: chooses words anticipating literal interpretation -->
+<!-- - **Pragmatic listener**: infers intended meaning by reasoning about speaker -->
+<!-- ## Teaching as intervention [@chenHierarchicalBayesianModel2024] {auto-animate=true} -->
+<!-- - Task: teach the proportion of colored turtles across islands -->
+<!-- - Each island shows noisy sample (deviates from true proportion) -->
+<!-- - Teacher selects which islands to show; feedback is limited -->
+</section>
+<section id="teaching-as-intervention-chenhierarchicalbayesianmodel2024" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Teaching as intervention <span class="citation" data-cites="chenHierarchicalBayesianModel2024">(<a href="#/section" role="doc-biblioref" onclick="">Chen et al. 2024</a>)</span></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="turtles.png" class="quarto-figure quarto-figure-center" width="900" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="teaching-under-uncertainty" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Teaching under uncertainty</h2>
+<ul>
+<li class="fragment">Teacher uncertain about student’s prior knowledge</li>
+<li class="fragment">Student uncertain about teacher’s assumptions</li>
+<li class="fragment">Joint uncertainty requires recursive modeling of each other’s beliefs</li>
+<li class="fragment">Counterfactual reasoning to evaluate impact of example</li>
+</ul>
+<!-- ## Recursive reasoning in teaching {auto-animate=true} -->
+<!-- - Teacher simulates: “If I show this island, how will it shift the student’s estimate?” -->
+<!-- - Uses counterfactual reasoning to evaluate impact of each example -->
+<!-- - Balances informativeness against student’s current understanding -->
+<!-- ## Bayesian hierarchical model of joint inference {auto-animate=true} -->
+<!-- ::: {.fragment} -->
+<!-- Models uncertainty at multiple levels: -->
+<!-- ::: -->
+<!-- - What does the student believe? -->
+<!-- - What does the student think the teacher believes? -->
+<!-- ::: {.fragment} -->
+<!-- Enables coordination despite partial information -->
+<!-- ::: -->
+<!-- ## Model-free alternatives [@strouseLearningShareHide2018] {auto-animate=true} -->
+<!-- - Not all social influence requires deep mentalizing -->
+<!-- - Information-theoretic RL: actions vary in how much they reveal about goals -->
+<!-- ## Ambiguity as strategy {auto-animate=true} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="70%"} -->
+<!-- - In competitive settings: agents hide intentions  -->
+<!-- - In cooperative settings: agents make actions more identifiable  -->
+<!-- ::: -->
+<!-- ::: {.column width="30%"} -->
+<!-- ![](comp.png) -->
+<!-- ![](coop.png) -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Model-free vs. model-based reasoning {auto-animate=true} -->
+<!-- - **Model-based**: rich inferences via simulation of other’s mind -->
+<!-- - **Model-free**: relies on learned associations, simpler heuristics -->
+<!-- - Evidence supports hybrid use in humans [@tomovMultitaskReinforcementLearning2021] -->
+<!-- ## When is recursion necessary? {auto-animate=true} -->
+<!-- - Hard inferential problems (e.g., teaching abstract rules) likely require model-based reasoning -->
+<!-- - Simpler or routine interactions may rely on model-free or shallow recursion -->
+</section>
+<section id="chapter-conclusions-3" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Chapter conclusions</h2>
+<ul>
+<li class="fragment">Social learning involves bidirectional, recursive reasoning <!-- - RSA and hierarchical Bayesian models capture how people use interventions to shape understanding --></li>
+<li class="fragment">Teaching requires anticipating how examples influence mental models <!-- - Both model-based (recursive) and model-free strategies exist - people likely use both adaptively --></li>
+</ul>
+</section></section>
+<section>
+<section id="resource-rational-mentalizing" class="title-slide slide level1 center">
+<h1>Resource-rational mentalizing</h1>
+
+</section>
+<section id="flexible-reasoning-vs.-computational-cost" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Flexible reasoning vs.&nbsp;computational cost</h2>
+<ul>
+<li class="fragment">People build rich causal models, use recursion, and perform Bayesian updates <span class="citation" data-cites="hoPlanningTheoryMind2022">(<a href="#/section" role="doc-biblioref" onclick="">Ho, Saxe, and Cushman 2022</a>)</span></li>
+<li class="fragment">But exact implementation is computationally intractable <span class="citation" data-cites="kwisthoutBridgingGapTheory2013">(<a href="#/section" role="doc-biblioref" onclick="">Kwisthout and Van Rooij 2013</a>)</span></li>
+</ul>
+<!-- ## Intractability of ideal models {auto-animate=true} -->
+<!-- - No closed-form solutions for many Bayesian computations -->
+<!-- - Marginalization over complex hypothesis spaces is prohibitively slow -->
+<!-- - Real-time decisions cannot afford unbounded computation -->
+<!-- ## Bayesian fundamentalism? {auto-animate=true} -->
+<!-- - Ideal Bayesian models describe *what* is computed, not *how* [@marrVisionComputationalInvestigation1982] -->
+<!-- - 'Bayesian fundamentalism' often rejected [@jonesBayesianFundamentalismEnlightenment2011; @chaterImaginaryFundamentalistsUnshocking2011] -->
+<!-- - Human inference is **approximately Bayesian** -->
+</section>
+<section id="approximate-inference-strategies" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Approximate inference strategies</h2>
+<ul>
+<li class="fragment">Minds use shortcuts that trade accuracy for speed and feasibility</li>
+<li class="fragment">Biases are not failures — they may reflect rational adaptation to limits <span class="citation" data-cites="rescorlaRealistPerspectiveBayesian2019">(<a href="#/section" role="doc-biblioref" onclick="">Rescorla 2019</a>)</span></li>
+</ul>
+</section>
+<section id="sampling-with-limited-resources" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Sampling with limited resources</h2>
+<ul>
+<li class="fragment">Humans use small-sample approximations (e.g., 1–3 samples from memory) <span class="citation" data-cites="vulOneDoneOptimal2014">(<a href="#/section" role="doc-biblioref" onclick="">Vul et al. 2014</a>)</span></li>
+<li class="fragment">Similar to particle filters: efficient for sequential belief updating <span class="citation" data-cites="luBayesianTheorySequential2016a">(<a href="#/section" role="doc-biblioref" onclick="">Lu et al. 2016</a>)</span></li>
+</ul>
+<!-- ## Resource-rationality [@liederResourcerationalAnalysisUnderstanding2020] {auto-animate=true} -->
+<!-- - The mind selects strategies that **optimize performance under constraints** -->
+<!-- ::: {.fragment} -->
+<!-- Not mathematically optimal, but optimal **given**: -->
+<!-- ::: -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!--   - Working memory capacity -->
+<!--   - Processing speeds -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!--   - Time pressure -->
+<!--   - Energy budget -->
+<!--   - etc. -->
+<!-- :::   -->
+<!-- :::: -->
+<!-- ## Resource-rational analysis {auto-animate=true} -->
+<!-- ::: {.fragment} -->
+<!-- Define: -->
+<!-- ::: -->
+<!-- - Action space -->
+<!-- - Cognitive constraints -->
+<!-- - Time pressure -->
+<!-- - Utility function (e.g., accuracy, speed, effort) -->
+<!-- - Derive: **optimal heuristic** under these bounds -->
+<!-- ## Evolutionary perspective {auto-animate=true} -->
+<!-- - The mind may not *perform* resource-rational analysis online -->
+<!-- - Instead: evolution shaped efficient heuristics that *appear* rational [@liederResourcerationalAnalysisUnderstanding2020] -->
+</section>
+<section id="mechanisms-for-efficiency" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Mechanisms for efficiency</h2>
+<ul>
+<li class="fragment"><strong>Local search</strong>: incremental revisions instead of global search <span class="citation" data-cites="bramleyLocalSearchEvolution2023">(<a href="#/section" role="doc-biblioref" onclick="">Bramley et al. 2023</a>)</span></li>
+<li class="fragment"><strong>Pre-compilation &amp; caching</strong>: reuse past programs <span class="citation" data-cites="zhaoModelConceptualBootstrapping2024">(<a href="#/section" role="doc-biblioref" onclick="">Zhao, Lucas, and Bramley 2024</a>)</span></li>
+<li class="fragment"><strong>Model selection</strong>: switch between model-free, model-based, or hybrid policies <span class="citation" data-cites="hoPlanningTheoryMind2022">(<a href="#/section" role="doc-biblioref" onclick="">Ho, Saxe, and Cushman 2022</a>)</span></li>
+</ul>
+<!-- ## Order effects & compression {auto-animate=true} -->
+<!-- - Incremental belief updates explain order sensitivity in learning[@bramleyFormalizingNeurathShip2017] -->
+<!-- - Grammar-based compression reduces storage needs [@zhaoPoweringCausalGeneralization2022] -->
+</section>
+<section id="challenge-program-induction" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Challenge: program induction</h2>
+<ul>
+<li class="fragment">Highly data-efficient: learn from few examples</li>
+<li class="fragment">But <strong>computationally expensive</strong>: vast space of possible programs</li>
+<li class="fragment">Like language: finite rules → infinite expressions <span class="citation" data-cites="ruleSymbolicMetaprogramSearch2024">(<a href="#/section" role="doc-biblioref" onclick="">J. S. Rule et al. 2024</a>)</span></li>
+</ul>
+</section>
+<section id="meta-programs-to-the-rescue-rulesymbolicmetaprogramsearch2024" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Meta-programs to the rescue <span class="citation" data-cites="ruleSymbolicMetaprogramSearch2024">(<a href="#/section" role="doc-biblioref" onclick="">J. S. Rule et al. 2024</a>)</span></h2>
+<ul>
+<li class="fragment"><strong>Meta-programs</strong>: programs that edit other programs</li>
+<li class="fragment">Include <strong>metaprimitives</strong>: save, delete, copy, transform data</li>
+</ul>
+<!-- ## Meta-program learning {auto-animate=true} -->
+<!-- - Task: infer rule mapping input → output lists -->
+<!-- - People revise hypotheses incrementally -->
+<!-- - Model matches human performance with higher efficiency -->
+<!-- ## Toward implementation {auto-animate=true} -->
+<!-- - Need to bridge from computational to **algorithmic** and **implementational** levels [@marrVisionComputationalInvestigation1982] -->
+<!-- - Brains are parallel, self-organizing, neuromorphic systems [@indiveriFrontiersNeuromorphicEngineering2011] -->
+<!-- ## Neurosymbolic AI {auto-animate=true} -->
+<!-- - Combines symbolic reasoning with neural network efficiency [@chaudhuriNeurosymbolicProgramming2021] -->
+<!-- - Potential path to scalable, human-like inference -->
+<!-- - Integrates structured knowledge with learning and approximation -->
+</section>
+<section id="chapter-conclusions-4" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Chapter conclusions</h2>
+<ul>
+<li class="fragment">Idealized models are intractable; cognition must be resource-rational</li>
+<li class="fragment">Approximate inference (e.g., sampling, local search) enables feasible computation</li>
+<li class="fragment">Meta-level strategies (e.g., meta-programs) improve efficiency <!-- - Future progress requires integrating computational, algorithmic, and neural levels --></li>
+</ul>
+</section></section>
+<section>
+<section id="implications-for-human-and-machine-cognition" class="title-slide slide level1 center">
+<h1>Implications for human and machine cognition</h1>
+
+</section>
+<section id="ai-as-thought-partner" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">AI as thought partner</h2>
+<ul>
+<li class="fragment">Goal: build AI that understands goals, intentions, knowledge, and biases <span class="citation" data-cites="collinsBuildingMachinesThat2024 rabinowitzMachineTheoryMind2018">(<a href="#/section" role="doc-biblioref" onclick="">Collins et al. 2024</a>; <a href="#/section" role="doc-biblioref" onclick="">Rabinowitz et al. 2018</a>)</span></li>
+<li class="fragment">Must adapt to human cognitive constraints and reasoning patterns</li>
+</ul>
+<!-- ## Requirements for effective collaboration {auto-animate=true} -->
+<!-- - Data efficiency: learn from few interactions -->
+<!-- - Flexible generalization: operate beyond training distribution [@lakeBuildingMachinesThat2017a] -->
+<!-- - Transparent reasoning: human-interpretable justifications -->
+<!-- - Cognitive diversity: reflect varied human thinking styles [@rabinowitzMachineTheoryMind2018] -->
+</section>
+<section id="contemporary-llms-capabilities-and-limits" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Contemporary LLMs: capabilities and limits</h2>
+<ul>
+<li class="fragment">Strong at intention inference and prompt adaptation <span class="citation" data-cites="ouyangTrainingLanguageModels2022 weiChainThoughtPrompting2022">(<a href="#/section" role="doc-biblioref" onclick="">Ouyang et al. 2022</a>; <a href="#/section" role="doc-biblioref" onclick="">J. Wei et al. 2022</a>)</span></li>
+<li class="fragment">Generate diverse, contextually relevant responses <span class="citation" data-cites="zhengJudgingLLMasajudgeMTBench2023">(<a href="#/section" role="doc-biblioref" onclick="">Zheng et al. 2023</a>)</span></li>
+<li class="fragment">But: outputs are statistical approximations, not structured reasoning</li>
+</ul>
+</section>
+<section id="why-llms-fall-short" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Why LLMs fall short</h2>
+<ul>
+<li class="fragment">Rely on pattern matching over program-like composition</li>
+<li class="fragment">Prone to hallucinations and incoherent reasoning <span class="citation" data-cites="huangSurveyHallucinationLarge2025 weiJailbrokenHowDoes2023">(<a href="#/section" role="doc-biblioref" onclick="">Huang et al. 2025</a>; <a href="#/section" role="doc-biblioref" onclick="">A. Wei, Haghtalab, and Steinhardt 2023</a>)</span></li>
+<li class="fragment">Lack of explicit user model limits ToM <span class="citation" data-cites="hoPlanningTheoryMind2022">(<a href="#/section" role="doc-biblioref" onclick="">Ho, Saxe, and Cushman 2022</a>)</span></li>
+</ul>
+<!-- ## Model-based vs. model-free AI {auto-animate=true} -->
+<!-- - **Model-free (e.g., LLMs)**: scale with data, but opaque and inflexible -->
+<!-- - **Model-based**: use generative models of cognition - more efficient, interpretable, adaptive -->
+<!-- - **Hybrid approaches** may offer best path forward [@lakeBuildingMachinesThat2017a] -->
+<!-- ## Key open challenges {auto-animate=true} -->
+<!-- - How to model human inductive biases [@ruleSymbolicMetaprogramSearch2024] -->
+<!-- - How to represent rich, compositional knowledge [@piantadosiLogicalPrimitivesThought2016] -->
+<!-- - Diagnosing which algorithm a person is using [@hoPlanningTheoryMind2022] -->
+<!-- ## Key open challenges {auto-animate=true} -->
+<!-- - Generating new models without retraining [@lakeBuildingMachinesThat2017a] -->
+<!-- - Communicating abstract knowledge effectively [@collinsBuildingMachinesThat2024] -->
+</section>
+<section id="self-correcting-ai-systems" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Self-correcting AI systems</h2>
+<ul>
+<li class="fragment">Learning as iterative program improvement <span class="citation" data-cites="tenenbaumHowGrowMind2011">(<a href="#/section" role="doc-biblioref" onclick="">Tenenbaum et al. 2011</a>)</span></li>
+<li class="fragment">AI with ToM can simulate effects of its actions on human partners</li>
+<li class="fragment">Enables proactive correction of collaboration failures <span class="citation" data-cites="haradaPerspectiveCaseConference2020">(<a href="#/section" role="doc-biblioref" onclick="">Harada et al. 2020</a>)</span></li>
+</ul>
+</section>
+<section id="human-ai-collaboration-risks" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Human-AI collaboration risks</h2>
+<ul>
+<li class="fragment">Cognitive offloading → dependency and deskilling</li>
+<li class="fragment">Poor timing or over-assertiveness → user frustration</li>
+<li class="fragment">Anthropomorphism → misplaced trust or blame <span class="citation" data-cites="dengDeconstructingEthicsLarge2024">(<a href="#/section" role="doc-biblioref" onclick="">Deng et al. 2024</a>)</span></li>
+</ul>
+</section></section>
+<section>
+<section id="my-own-work" class="title-slide slide level1 center">
+<h1>My own work</h1>
+
+</section>
+<section id="ai-with-theory-of-mind-steyvers2025cognitive" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">AI with Theory of Mind <span class="citation" data-cites="steyvers2025cognitive">(<a href="#/section" role="doc-biblioref" onclick="">Steyvers and Mayer 2025</a>)</span></h2>
+<ul>
+<li class="fragment">People are not always able to use AI in ways that align with their own goals</li>
+<li class="fragment">Outsource labor to AI even when inappropriate</li>
+<li class="fragment">Disable “annoying” AI assistance even when beneficial</li>
+<li class="fragment"><span style="color:rgb(0,217,71.9)">How to make Human-AI collaboration sustainable?</span></li>
+</ul>
+</section>
+<section id="experiment" class="slide level2 smaller" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experiment</h2>
+<p><span style="color:rgb(0,217,71.9)">Which column has the highest rate of producing black squares?</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="fragment">
+<h3 id="easy">EASY</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/grid_scroll.gif" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<h3 id="hard">HARD</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/hard.gif" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="experiment-1" class="slide level2 smaller" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Experiment</h2>
+<p><span style="color:rgb(0,217,71.9)">Which column has the highest rate of producing black squares?</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="hard-1">HARD</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/hard.gif" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<h3 id="easy-1">EASY</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/grid_scroll.gif" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</div></div>
+<!-- ## No AI {.smaller} -->
+<!-- :::: columns -->
+<!-- ::: {width="100%"} -->
+<!-- ![](/img/grid_scroll.gif){fig-align="center" width="auto" height="400px"} -->
+<!-- ::: {style="text-align: center;"} -->
+<!-- All trials are answered without help -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## User-Initiated  {.smaller} -->
+<!-- :::: columns -->
+<!-- ::: {.column width="60%"} -->
+<!-- ![](/img/solicited.gif){fig-align="center" width="auto" height="500px"} -->
+<!-- ::: -->
+<!-- ::: {.column width="40%"} -->
+<!-- ![](/img/button.gif){fig-align="center" width="auto" height="200px"} -->
+<!-- Request AI via button whenever you like -->
+<!-- ::: -->
+<!-- :::: -->
+</section>
+<section id="ai-initiated-ai-i" class="slide level2 smaller">
+<h2>AI-Initiated (AI-I)</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/unprompted.gif" class="quarto-figure quarto-figure-center" height="500"></p>
+</figure>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/toggle.gif" class="quarto-figure quarto-figure-center" height="200"></p>
+</figure>
+</div>
+<p>The AI asks you if you want help</p>
+<p><span style="color:rgb(0,217,71.9)">Can turn AI <strong>future</strong> pop-ups off/on</span></p>
+</div></div>
+</section>
+<section id="ai-initiated-ii" class="slide level2">
+<h2>AI-Initiated II</h2>
+
+<p>We vary when AI pop-ups show</p>
+<ul>
+<li class="fragment"><span style="color:rgb(0,217,71.9)"><strong>Always40</strong></span>: Pop-ups on <span style="color:rgb(0,217,71.9)">all 40 trials</span></li>
+<li class="fragment"><span style="color:rgb(0,217,71.9)"><strong>Random20</strong></span>: Pop-ups on <span style="color:rgb(0,217,71.9)">20 random trials</span></li>
+<li class="fragment"><span style="color:rgb(0,217,71.9)"><strong>Difficult20</strong></span>: Pop-ups on <span style="color:rgb(0,217,71.9)">hardest 20 trials</span></li>
+</ul>
+<!-- ## Do people use AI productively ? {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="50%"} -->
+<!-- ::: {.fragment} -->
+<!-- ![](/code/bars.png){fig-align="center" width="500px" height="auto"} -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- ::: {.column width="50%"} -->
+<!-- ::: {.fragment} -->
+<!-- No human-AI complementarity -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Do people use AI productively ? {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="100%"} -->
+<!-- ![](/code/complementarity.png){fig-align="center" width="500px" height="auto"} -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Over/under-reliance?  {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="100%"} -->
+<!-- ::: {.fragment} -->
+<!-- ![](/code/use_by_diff1.png){fig-align="center" width="700px" height="auto"} -->
+<!-- ::: -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Over/under-reliance?  {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="100%"} -->
+<!-- ![](/code/use_by_diff2.png){fig-align="center" width="700px" height="auto"} -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Over/under-reliance?  {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="100%"} -->
+<!-- ![](/code/use_by_diff3.png){fig-align="center" width="700px" height="auto"} -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Over/under-reliance?  {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="100%"} -->
+<!-- ![](/code/use_by_diff4.png){fig-align="center" width="700px" height="auto"} -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Over/under-reliance?  {auto-animate="true"} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="100%"} -->
+<!-- ![](/code/use_by_diff5.png){fig-align="center" width="700px" height="auto"} -->
+<!-- ::: -->
+<!-- :::: -->
+<aside><div>
+<p>(Assuming AI is on)</p>
+</div></aside></section>
+<section id="turning-ai-offon" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance11.png" class="quarto-figure quarto-figure-center" width="600"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="turning-ai-offon-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance12.png" class="quarto-figure quarto-figure-center" width="600"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="turning-ai-offon-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance13.png" class="quarto-figure quarto-figure-center" width="600"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="turning-ai-offon-3" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance21.png" class="quarto-figure quarto-figure-center" width="600"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="turning-ai-offon-4" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance22.png" class="quarto-figure quarto-figure-center" width="600"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="turning-ai-offon-5" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance23.png" class="quarto-figure quarto-figure-center" width="600"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="turning-ai-offon-6" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Turning AI off/on</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h4 id="easy-to-hard">Easy to hard</h4>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance13.png" class="quarto-figure quarto-figure-center" width="750"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<h4 id="hard-to-easy">Hard to easy</h4>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./code/annoyance23.png" class="quarto-figure quarto-figure-center" width="750"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="cognitive-modeling-approach-wip" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Cognitive modeling approach (WIP)</h2>
+<ul>
+<li class="fragment">Build model of user’s perceived utility of AI</li>
+<li class="fragment">Integrate into <strong>POMDP</strong> for human-aware AI planning <span class="citation" data-cites="steyvers2025cognitive">(<a href="#/section" role="doc-biblioref" onclick="">Steyvers and Mayer 2025</a>)</span></li>
+<li class="fragment">AI reasons about when to act vs.&nbsp;withhold advice</li>
+<li class="fragment">Avoid over- and under-reliance jointly</li>
+</ul>
+<!-- # Other relevant HAIC work -->
+<!-- ## Westby & Riedl (2023): hidden profile task {auto-animate=true} -->
+<!-- :::: {.columns} -->
+<!-- ::: {.column width="60%"} -->
+<!-- - Group solves mystery with distributed information -->
+<!-- - Each participant sees only partial clues -->
+<!-- - Communication limited to graph neighbors -->
+<!-- ::: -->
+<!-- ::: {.column width="40%"} -->
+<!-- ![](riedl.png) -->
+<!-- ::: -->
+<!-- :::: -->
+<!-- ## Modeling with BToM {auto-animate=true} -->
+<!-- - Each person modeled via POMDP: tracks beliefs and inferences -->
+<!-- - AI assistant models both **ego** and **alter** beliefs [@westbyCollectiveIntelligenceHumanAI2023] -->
+<!-- ## Intervention strategy {auto-animate=true} -->
+<!-- - Identify information private to individual -->
+<!-- - Prompt user to share private knowledge -->
+<!-- - Counteracts tendency to focus only on shared information -->
+<!-- ## Results {auto-animate=true} -->
+<!-- - Simulated teams with BToM-based AI outperform unassisted teams -->
+<!-- - Targeted interventions improve collective intelligence -->
+<!-- ## Future directions for HAIC {auto-animate=true} -->
+<!-- - Apply program induction to model and correct human misconceptions [@zhaoModelConceptualBootstrapping2024] -->
+<!-- - Enable AI to infer and adapt to user’s learning trajectory -->
+<!-- - Move from simulation to real-world deployment -->
+</section>
+<section id="chapter-conclusions-5" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Chapter conclusions</h2>
+<ul>
+<li class="fragment">Current AI lacks structured models of human cognition</li>
+<li class="fragment">Model-based approaches can enable more natural collaboration</li>
+<li class="fragment">Rich models could anticipate and mitigate human biases</li>
+<li class="fragment">Program induction is underexplored</li>
+</ul>
+</section></section>
+<section>
+<section id="overall-conclusions" class="title-slide slide level1 center">
+<h1>Overall conclusions</h1>
+
+</section>
+<section id="core-picture-of-social-cognition" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Core picture of social cognition</h2>
+<ul>
+<li class="fragment">Human social learning is <strong>model-based</strong>, not just associative</li>
+<li class="fragment">Relies on structured, generative models of others’ minds</li>
+</ul>
+</section>
+<section id="foundational-components" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Foundational components</h2>
+<ul>
+<li class="fragment"><strong>Theory of Mind (ToM)</strong>: infer beliefs, goals, and intentions <span class="citation" data-cites="bakerRationalQuantitativeAttribution2017a">(<a href="#/section" role="doc-biblioref" onclick="">Baker et al. 2017</a>)</span></li>
+<li class="fragment"><strong>Bayesian inference</strong>: update beliefs rationally under uncertainty</li>
+<li class="fragment"><strong>Hierarchical models</strong>: separate general from context-specific knowledge <span class="citation" data-cites="kempLearningLearnCausal2010">(<a href="#/section" role="doc-biblioref" onclick="">Kemp, Goodman, and Tenenbaum 2010</a>)</span></li>
+</ul>
+</section>
+<section id="mechanisms-for-efficiency-and-generalization" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Mechanisms for efficiency and generalization</h2>
+<ul>
+<li class="fragment"><strong>Active learning</strong>: select informative interventions to reduce uncertainty <span class="citation" data-cites="gureckisSelfDirectedLearningCognitive2012">(<a href="#/section" role="doc-biblioref" onclick="">Gureckis and Markant 2012</a>)</span></li>
+<li class="fragment"><strong>Program induction</strong>: represent cognition as executable programs <span class="citation" data-cites="lakeHumanlevelConceptLearning2015">(<a href="#/section" role="doc-biblioref" onclick="">Lake, Salakhutdinov, and Tenenbaum 2015</a>)</span></li>
+<li class="fragment"><strong>Compositionality</strong>: recombine primitives for zero-shot generalization</li>
+</ul>
+<!-- ## Recursive reasoning in interaction {auto-animate=true} -->
+<!-- - Communicators model how messages affect others’ beliefs [@degenRationalSpeechAct2023] -->
+<!-- - Teachers predict how examples shape students’ understanding [@chenHierarchicalBayesianModel2024] -->
+<!-- - Requires resource-rational approximations to remain tractable [@liederResourcerationalAnalysisUnderstanding2020] -->
+</section>
+<section id="challenges-ahead" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Challenges ahead</h2>
+<ul>
+<li class="fragment">Scaling model-based and hybrid approaches to real-world complexity</li>
+<li class="fragment">Empirical validation beyond lab tasks and simulations</li>
+</ul>
+<!-- ## Human-AI collaboration {auto-animate=true} -->
+<!-- - Current LLMs lack transparent, causal models of user cognition -->
+<!-- - Model-based AI (e.g., BToM, POMDPs) can anticipate human biases and needs [@steyvers2025cognitive; @westbyCollectiveIntelligenceHumanAI2023] -->
+<!-- - Goal: AI as **thought partner**, not just pattern matcher -->
+<!-- <\!-- ## Final outlook {auto-animate=true} -\-> -->
+<!-- ::: {.fragment} -->
+<!-- The identified path forward requires: -->
+<!-- ::: -->
+<!-- - More efficient algorithms (e.g., meta-programs, neurosymbolic AI) -->
+<!-- - Integration across levels: computational, algorithmic, implementational -->
+<!-- - Real-world deployment and testing -->
+<!-- ## Final outlook {auto-animate=true} -->
+<!-- - Ultimate aim: AI that understands *how* and *why* people think -->
+<!-- - Such systems could enable natural, adaptive, and mutually beneficial collaboration -->
+</section></section>
+<section>
+<section id="the-end" class="title-slide slide level1 center">
+<h1>The End</h1>
+
+</section>
+<section id="section" class="slide level2 smaller scrollable">
+<h2></h2>
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-bakerRationalQuantitativeAttribution2017a" class="csl-entry" role="listitem">
+Baker, Chris L., Julian Jara-Ettinger, Rebecca Saxe, and Joshua B. Tenenbaum. 2017. <span>“Rational Quantitative Attribution of Beliefs, Desires and Percepts in Human Mentalizing.”</span> <em>Nature Human Behaviour</em> 1 (4): 0064. <a href="https://doi.org/10.1038/s41562-017-0064">https://doi.org/10.1038/s41562-017-0064</a>.
+</div>
+<div id="ref-bakerActionUnderstandingInverse2009a" class="csl-entry" role="listitem">
+Baker, Chris L., Rebecca Saxe, and Joshua B. Tenenbaum. 2009. <span>“Action Understanding as Inverse Planning.”</span> <em>Cognition</em>, Reinforcement learning and higher cognition, 113 (3): 329–49. <a href="https://doi.org/10.1016/j.cognition.2009.07.005">https://doi.org/10.1016/j.cognition.2009.07.005</a>.
+</div>
+<div id="ref-bramleyFormalizingNeurathShip2017" class="csl-entry" role="listitem">
+Bramley, Neil R., Peter Dayan, Thomas L. Griffiths, and David A. Lagnado. 2017. <span>“Formalizing <span>Neurath</span>’s Ship: <span>Approximate</span> Algorithms for Online Causal Learning.”</span> <em>Psychological Review</em> 124 (3): 301–38. <a href="https://doi.org/10.1037/rev0000061">https://doi.org/10.1037/rev0000061</a>.
+</div>
+<div id="ref-bramleyConservativeForgetfulScholars2015" class="csl-entry" role="listitem">
+Bramley, Neil R., David A. Lagnado, and Maarten Speekenbrink. 2015. <span>“Conservative Forgetful Scholars: <span>How</span> People Learn Causal Structure Through Sequences of Interventions.”</span> <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em> 41 (3): 708–31. <a href="https://doi.org/10.1037/xlm0000061">https://doi.org/10.1037/xlm0000061</a>.
+</div>
+<div id="ref-bramleyLocalSearchEvolution2023" class="csl-entry" role="listitem">
+Bramley, Neil R., Bonan Zhao, Tadeg Quillien, and Christopher G. Lucas. 2023. <span>“Local <span>Search</span> and the <span>Evolution</span> of <span>World Models</span>.”</span> <em>Topics in Cognitive Science</em> n/a (n/a). <a href="https://doi.org/10.1111/tops.12703">https://doi.org/10.1111/tops.12703</a>.
+</div>
+<div id="ref-chenHierarchicalBayesianModel2024" class="csl-entry" role="listitem">
+Chen, Alicia M., Andrew Palacci, Natalia Vélez, Robert D. Hawkins, and Samuel J. Gershman. 2024. <span>“A <span>Hierarchical Bayesian Model</span> of <span>Adaptive Teaching</span>.”</span> <em>Cognitive Science</em> 48 (7): e13477. <a href="https://doi.org/10.1111/cogs.13477">https://doi.org/10.1111/cogs.13477</a>.
+</div>
+<div id="ref-coenenStrategiesInterveneCausal2015" class="csl-entry" role="listitem">
+Coenen, Anna, Bob Rehder, and Todd M. Gureckis. 2015. <span>“Strategies to Intervene on Causal Systems Are Adaptively Selected.”</span> <em>Cognitive Psychology</em> 79 (June): 102–33. <a href="https://doi.org/10.1016/j.cogpsych.2015.02.004">https://doi.org/10.1016/j.cogpsych.2015.02.004</a>.
+</div>
+<div id="ref-collinsBuildingMachinesThat2024" class="csl-entry" role="listitem">
+Collins, Katherine M., Ilia Sucholutsky, Umang Bhatt, Kartik Chandra, Lionel Wong, Mina Lee, Cedegao E. Zhang, et al. 2024. <span>“Building Machines That Learn and Think with People.”</span> <em>Nature Human Behaviour</em> 8 (10): 1851–63. <a href="https://doi.org/10.1038/s41562-024-01991-9">https://doi.org/10.1038/s41562-024-01991-9</a>.
+</div>
+<div id="ref-dengDeconstructingEthicsLarge2024" class="csl-entry" role="listitem">
+Deng, Chengyuan, Yiqun Duan, Xin Jin, Heng Chang, Yijun Tian, Han Liu, Yichen Wang, et al. 2024. <span>“Deconstructing <span>The Ethics</span> of <span>Large Language Models</span> from <span class="nocase">Long-standing Issues</span> to <span class="nocase">New-emerging Dilemmas</span>: <span>A Survey</span>.”</span> <a href="https://doi.org/10.48550/ARXIV.2406.05392">https://doi.org/10.48550/ARXIV.2406.05392</a>.
+</div>
+<div id="ref-gongActiveCausalStructure2023" class="csl-entry" role="listitem">
+Gong, Tianwei, Tobias Gerstenberg, Ralf Mayrhofer, and Neil R. Bramley. 2023. <span>“Active Causal Structure Learning in Continuous Time.”</span> <em>Cognitive Psychology</em> 140 (February): 101542. <a href="https://doi.org/10.1016/j.cogpsych.2022.101542">https://doi.org/10.1016/j.cogpsych.2022.101542</a>.
+</div>
+<div id="ref-gureckisSelfDirectedLearningCognitive2012" class="csl-entry" role="listitem">
+Gureckis, Todd M., and Douglas B. Markant. 2012. <span>“Self-<span>Directed Learning</span>: <span>A Cognitive</span> and <span>Computational Perspective</span>.”</span> <em>Perspectives on Psychological Science</em> 7 (5): 464–81. <a href="https://doi.org/10.1177/1745691612454304">https://doi.org/10.1177/1745691612454304</a>.
+</div>
+<div id="ref-haradaPerspectiveCaseConference2020" class="csl-entry" role="listitem">
+Harada, Taku, Taro Shimizu, Yuki Kaji, Yasuhiro Suyama, Tomohiro Matsumoto, Chintaro Kosaka, Hidefumi Shimizu, Takatoshi Nei, and Satoshi Watanuki. 2020. <span>“A <span>Perspective</span> from a <span>Case Conference</span> on <span>Comparing</span> the <span>Diagnostic Process</span>: <span>Human Diagnostic Thinking</span> Vs. <span>Artificial Intelligence</span> (<span>AI</span>) <span>Decision Support Tools</span>.”</span> <em>International Journal of Environmental Research and Public Health</em> 17 (17): 6110. <a href="https://doi.org/10.3390/ijerph17176110">https://doi.org/10.3390/ijerph17176110</a>.
+</div>
+<div id="ref-hoCommunicationActionPlanning2021" class="csl-entry" role="listitem">
+Ho, Mark K., Fiery Cushman, Michael L. Littman, and Joseph L. Austerweil. 2021. <span>“Communication in Action: <span>Planning</span> and Interpreting Communicative Demonstrations.”</span> <em>Journal of Experimental Psychology: General</em> 150 (11): 2246–72. <a href="https://doi.org/10.1037/xge0001035">https://doi.org/10.1037/xge0001035</a>.
+</div>
+<div id="ref-hoPlanningTheoryMind2022" class="csl-entry" role="listitem">
+Ho, Mark K., Rebecca Saxe, and Fiery Cushman. 2022. <span>“Planning with <span>Theory</span> of <span>Mind</span>.”</span> <em>Trends in Cognitive Sciences</em> 26 (11): 959–71. <a href="https://doi.org/10.1016/j.tics.2022.08.003">https://doi.org/10.1016/j.tics.2022.08.003</a>.
+</div>
+<div id="ref-huangSurveyHallucinationLarge2025" class="csl-entry" role="listitem">
+Huang, Lei, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian Wang, Qianglong Chen, et al. 2025. <span>“A <span>Survey</span> on <span>Hallucination</span> in <span>Large Language Models</span>: <span>Principles</span>, <span>Taxonomy</span>, <span>Challenges</span>, and <span>Open Questions</span>.”</span> <em>ACM Transactions on Information Systems</em> 43 (2): 1–55. <a href="https://doi.org/10.1145/3703155">https://doi.org/10.1145/3703155</a>.
+</div>
+<div id="ref-kempLearningLearnCausal2010" class="csl-entry" role="listitem">
+Kemp, Charles, Noah D. Goodman, and Joshua B. Tenenbaum. 2010. <span>“Learning to <span>Learn Causal Models</span>.”</span> <em>Cognitive Science</em> 34 (7): 1185–1243. <a href="https://doi.org/10.1111/j.1551-6709.2010.01128.x">https://doi.org/10.1111/j.1551-6709.2010.01128.x</a>.
+</div>
+<div id="ref-kwisthoutBridgingGapTheory2013" class="csl-entry" role="listitem">
+Kwisthout, Johan, and Iris Van Rooij. 2013. <span>“Bridging the Gap Between Theory and Practice of Approximate <span>Bayesian</span> Inference.”</span> <em>Cognitive Systems Research</em> 24: 2–8.
+</div>
+<div id="ref-lakeHumanlevelConceptLearning2015" class="csl-entry" role="listitem">
+Lake, Brenden M., Ruslan Salakhutdinov, and Joshua B. Tenenbaum. 2015. <span>“Human-Level Concept Learning Through Probabilistic Program Induction.”</span> <em>Science</em> 350 (6266): 1332–38. <a href="https://doi.org/10.1126/science.aab3050">https://doi.org/10.1126/science.aab3050</a>.
+</div>
+<div id="ref-lakeBuildingMachinesThat2017a" class="csl-entry" role="listitem">
+Lake, Brenden M., Tomer D. Ullman, Joshua B. Tenenbaum, and Samuel J. Gershman. 2017. <span>“Building Machines That Learn and Think Like People.”</span> <em>Behavioral and Brain Sciences</em> 40 (January): e253. <a href="https://doi.org/10.1017/S0140525X16001837">https://doi.org/10.1017/S0140525X16001837</a>.
+</div>
+<div id="ref-luBayesianTheorySequential2016a" class="csl-entry" role="listitem">
+Lu, Hongjing, Randall R. Rojas, Tom Beckers, and Alan L. Yuille. 2016. <span>“A <span>Bayesian Theory</span> of <span>Sequential Causal Learning</span> and <span>Abstract Transfer</span>.”</span> <em>Cognitive Science</em> 40 (2): 404–39. <a href="https://doi.org/10.1111/cogs.12236">https://doi.org/10.1111/cogs.12236</a>.
+</div>
+<div id="ref-ouyangTrainingLanguageModels2022" class="csl-entry" role="listitem">
+Ouyang, Long, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, et al. 2022. <span>“Training Language Models to Follow Instructions with Human Feedback.”</span> <em>ArXiv</em>, March.
+</div>
+<div id="ref-piantadosiComputationalOriginRepresentation2021" class="csl-entry" role="listitem">
+Piantadosi, Steven T. 2021. <span>“The <span>Computational Origin</span> of <span>Representation</span>.”</span> <em>Minds and Machines</em> 31 (1): 1–58. <a href="https://doi.org/10.1007/s11023-020-09540-9">https://doi.org/10.1007/s11023-020-09540-9</a>.
+</div>
+<div id="ref-piantadosiLogicalPrimitivesThought2016" class="csl-entry" role="listitem">
+Piantadosi, Steven T., Joshua B. Tenenbaum, and Noah D. Goodman. 2016. <span>“The Logical Primitives of Thought: <span>Empirical</span> Foundations for Compositional Cognitive Models.”</span> <em>Psychological Review</em> 123 (4): 392–424. <a href="https://doi.org/10.1037/a0039980">https://doi.org/10.1037/a0039980</a>.
+</div>
+<div id="ref-rabinowitzMachineTheoryMind2018" class="csl-entry" role="listitem">
+Rabinowitz, Neil C., Frank Perbet, H. F. Song, Chiyuan Zhang, S. Eslami, and M. Botvinick. 2018. <span>“Machine <span>Theory</span> of <span>Mind</span>.”</span> <em>ArXiv</em>, February.
+</div>
+<div id="ref-rescorlaRealistPerspectiveBayesian2019" class="csl-entry" role="listitem">
+Rescorla, Michael. 2019. <span>“A <span>Realist Perspective</span> on <span>Bayesian Cognitive Science</span>.”</span> In <em>Inference and <span>Consciousness</span></em>. Routledge.
+</div>
+<div id="ref-ruleSymbolicMetaprogramSearch2024" class="csl-entry" role="listitem">
+Rule, Joshua S., Steven T. Piantadosi, Andrew Cropper, Kevin Ellis, Maxwell Nye, and Joshua B. Tenenbaum. 2024. <span>“Symbolic Metaprogram Search Improves Learning Efficiency and Explains Rule Learning in Humans.”</span> <em>Nature Communications</em> 15 (1): 6847. <a href="https://doi.org/10.1038/s41467-024-50966-x">https://doi.org/10.1038/s41467-024-50966-x</a>.
+</div>
+<div id="ref-ruleChildHacker2020" class="csl-entry" role="listitem">
+Rule, Joshua S., Joshua B. Tenenbaum, and Steven T. Piantadosi. 2020. <span>“The <span>Child</span> as <span>Hacker</span>.”</span> <em>Trends in Cognitive Sciences</em> 24 (11): 900–915. <a href="https://doi.org/10.1016/j.tics.2020.07.005">https://doi.org/10.1016/j.tics.2020.07.005</a>.
+</div>
+<div id="ref-ruleLearningListConcepts2018" class="csl-entry" role="listitem">
+Rule, Joshua, Eric Schulz, Steven T. Piantadosi, and Joshua B. Tenenbaum. 2018. <span>“Learning List Concepts Through Program Induction.”</span> <a href="https://doi.org/10.1101/321505">https://doi.org/10.1101/321505</a>.
+</div>
+<div id="ref-steyvers2025cognitive" class="csl-entry" role="listitem">
+Steyvers, Mark, and Lukas Mayer. 2025. <span>“A Cognitive Framework for Timely AI Communication.”</span> In <em>Proceedings of the Annual Meeting of the Cognitive Science Society</em>. Vol. 47.
+</div>
+<div id="ref-steyversInferringCausalNetworks2003a" class="csl-entry" role="listitem">
+Steyvers, Mark, Joshua B. Tenenbaum, Eric-Jan Wagenmakers, and Ben Blum. 2003. <span>“Inferring Causal Networks from Observations and Interventions.”</span> <em>Cognitive Science</em> 27 (3): 453–89. <a href="https://doi.org/10.1207/s15516709cog2703_6">https://doi.org/10.1207/s15516709cog2703_6</a>.
+</div>
+<div id="ref-tenenbaumHowGrowMind2011" class="csl-entry" role="listitem">
+Tenenbaum, Joshua B., Charles Kemp, Thomas L. Griffiths, and Noah D. Goodman. 2011. <span>“How to <span>Grow</span> a <span>Mind</span>: <span>Statistics</span>, <span>Structure</span>, and <span>Abstraction</span>.”</span> <em>Science</em> 331 (6022): 1279–85. <a href="https://doi.org/10.1126/science.1192788">https://doi.org/10.1126/science.1192788</a>.
+</div>
+<div id="ref-vulOneDoneOptimal2014" class="csl-entry" role="listitem">
+Vul, Edward, Noah Goodman, Thomas L. Griffiths, and Joshua B. Tenenbaum. 2014. <span>“One and <span>Done</span>? <span>Optimal Decisions From Very Few Samples</span>.”</span> <em>Cognitive Science</em> 38 (4): 599–637. <a href="https://doi.org/10.1111/cogs.12101">https://doi.org/10.1111/cogs.12101</a>.
+</div>
+<div id="ref-weiJailbrokenHowDoes2023" class="csl-entry" role="listitem">
+Wei, Alexander, Nika Haghtalab, and Jacob Steinhardt. 2023. <span>“Jailbroken: <span>How Does LLM Safety Training Fail</span>?”</span> <a href="https://doi.org/10.48550/ARXIV.2307.02483">https://doi.org/10.48550/ARXIV.2307.02483</a>.
+</div>
+<div id="ref-weiChainThoughtPrompting2022" class="csl-entry" role="listitem">
+Wei, Jason, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed H. Chi, F. Xia, Quoc Le, and Denny Zhou. 2022. <span>“Chain of <span>Thought Prompting Elicits Reasoning</span> in <span>Large Language Models</span>.”</span> <em>ArXiv</em>, January.
+</div>
+<div id="ref-zhaoModelConceptualBootstrapping2024" class="csl-entry" role="listitem">
+Zhao, Bonan, Christopher G. Lucas, and Neil R. Bramley. 2024. <span>“A Model of Conceptual Bootstrapping in Human Cognition.”</span> <em>Nature Human Behaviour</em> 8 (1): 125–36. <a href="https://doi.org/10.1038/s41562-023-01719-1">https://doi.org/10.1038/s41562-023-01719-1</a>.
+</div>
+<div id="ref-zhengJudgingLLMasajudgeMTBench2023" class="csl-entry" role="listitem">
+Zheng, Lianmin, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, et al. 2023. <span>“Judging <span class="nocase">LLM-as-a-judge</span> with <span>MT-Bench</span> and <span>Chatbot Arena</span>.”</span> <em>ArXiv</em>, June.
+</div>
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="theme/logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/verticator/verticator.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-leaderline/reveal-leader-line.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-excalidraw/react.development.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-excalidraw/react-dom.development.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-excalidraw/excalidraw.development.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-excalidraw/excalidraw.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'verticator': {"themetag":"h1","color":"","inversecolor":"","skipuncounted":false,"clickable":true,"position":"auto","offset":"3vmin","autogenerate":true,"tooltip":false,"scale":1,"debug":true},
+'excalidraw': {"button":false,"shortcut":"#","template":"","library":"","langCode":"en","viewModeEnabled":false,"zenModeEnabled":false,"gridModeEnabled":false,"theme":"dark","autoFocus":false},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'slide',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, Verticator, RevealLeaderline, RevealExcalidraw, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
